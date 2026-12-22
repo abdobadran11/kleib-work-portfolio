@@ -110,6 +110,117 @@
   if (mediaSearch) mediaSearch.addEventListener("input", applyMediaFilter);
   applyMediaFilter();
 
+  // Keyboard access for genuinely scrollable tables/navigation.
+  document.querySelectorAll(".table-scroll").forEach(function (box) {
+    box.setAttribute("tabindex", "0");
+    if (!box.hasAttribute("role")) box.setAttribute("role", "region");
+    if (!box.hasAttribute("aria-label")) box.setAttribute("aria-label", "جدول قابل للتمرير");
+  });
+  var execNav = document.querySelector(".exec-nav");
+  if (execNav && !execNav.hasAttribute("tabindex")) execNav.setAttribute("tabindex", "0");
+
+  // Executive/meeting view
+  var execView = document.getElementById("exec-view");
+  var execItems = Array.prototype.slice.call(document.querySelectorAll("[data-exec-item]"));
+  var execPanels = Array.prototype.slice.call(document.querySelectorAll("[data-exec-panel]"));
+  var execLastFocus = null;
+
+  function selectExecItem(id) {
+    execItems.forEach(function (btn) {
+      var active = btn.getAttribute("data-exec-item") === id;
+      btn.classList.toggle("selected", active);
+      if (active) btn.setAttribute("aria-current", "true");
+      else btn.removeAttribute("aria-current");
+    });
+    execPanels.forEach(function (panel) {
+      var active = panel.getAttribute("data-exec-panel") === id;
+      panel.hidden = !active;
+      if (!active) return;
+      panel.querySelectorAll(".exec-evidence").forEach(function (ev) { ev.hidden = true; });
+      panel.querySelectorAll("[data-exec-details]").forEach(function (b) { b.hidden = false; });
+      panel.querySelectorAll("[data-exec-back]").forEach(function (b) { b.hidden = true; });
+    });
+  }
+
+  function openExec() {
+    if (!execView) return;
+    execLastFocus = document.activeElement;
+    execView.classList.add("open");
+    execView.setAttribute("aria-hidden", "false");
+    document.body.classList.add("exec-open");
+    selectExecItem("status");
+    var first = execView.querySelector(".exec-item");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function closeExec() {
+    if (!execView) return;
+    execView.classList.remove("open");
+    execView.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("exec-open");
+    if (execLastFocus && execLastFocus.focus) execLastFocus.focus({ preventScroll: true });
+    execLastFocus = null;
+  }
+
+  function toggleExecDetails(btn) {
+    var panel = btn.closest(".exec-panel");
+    if (!panel) return;
+    var ev = panel.querySelector(".exec-evidence");
+    if (ev) ev.hidden = false;
+    btn.hidden = true;
+    var back = panel.querySelector("[data-exec-back]");
+    if (back) back.hidden = false;
+  }
+
+  function toggleExecBack(btn) {
+    var panel = btn.closest(".exec-panel");
+    if (!panel) return;
+    var ev = panel.querySelector(".exec-evidence");
+    if (ev) ev.hidden = true;
+    var details = panel.querySelector("[data-exec-details]");
+    if (details) details.hidden = false;
+    btn.hidden = true;
+  }
+
+  document.querySelectorAll("[data-exec-open]").forEach(function (btn) {
+    btn.addEventListener("click", openExec);
+  });
+  document.querySelectorAll("[data-exec-close]").forEach(function (btn) {
+    btn.addEventListener("click", closeExec);
+  });
+  execItems.forEach(function (btn) {
+    btn.addEventListener("click", function () { selectExecItem(btn.getAttribute("data-exec-item")); });
+  });
+  document.querySelectorAll("[data-exec-details]").forEach(function (btn) {
+    btn.addEventListener("click", function () { toggleExecDetails(btn); });
+  });
+  document.querySelectorAll("[data-exec-back]").forEach(function (btn) {
+    btn.addEventListener("click", function () { toggleExecBack(btn); });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && execView && execView.classList.contains("open")) {
+      e.preventDefault();
+      closeExec();
+      return;
+    }
+    if (e.key !== "Tab" || !execView || !execView.classList.contains("open")) return;
+    var focusable = Array.prototype.slice.call(execView.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      return !el.disabled && !el.hidden && el.offsetParent !== null;
+    });
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  if (execView) {
+    execView.addEventListener("click", function (e) {
+      if (e.target === execView) closeExec();
+    });
+  }
+
   // Presentation mode
   var stage = document.getElementById("stage");
   var stageContent = document.getElementById("stage-content");

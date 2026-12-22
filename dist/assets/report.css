@@ -37,7 +37,12 @@ html[data-theme="light"]{
   --line-soft:rgba(11,25,45,.08);
   --text:#0B192D;
   --muted:#536273;
+  --gold:#7E5F12;
   --gold-soft:rgba(212,175,55,.16);
+  --green:#145C40;
+  --blue:#1B5F8A;
+  --violet:#4F358F;
+  --danger:#9B2F2F;
   --green-soft:rgba(22,120,85,.12);
   --blue-soft:rgba(26,92,145,.12);
   --violet-soft:rgba(91,58,160,.12);
@@ -256,6 +261,50 @@ body.presenting .stage{display:block}
 .stage-nav .icon-btn{width:42px;height:42px;padding:0;font-size:20px}
 .stage-progress{position:absolute;bottom:0;inset-inline:0;height:4px;background:var(--line-soft)}
 .stage-progress>div{height:100%;width:0;background:var(--gold);transition:width .2s ease}
+.sub-section{margin-top:24px}
+.sub-section>h3{font-size:1.22rem;margin:0 0 8px}
+.sub-section>p{color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 12px}
+.provenance{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--panel-2);font-size:12.5px;line-height:1.9;color:var(--muted)}
+.provenance strong{color:var(--text)}
+.exec-view{position:fixed;inset:0;z-index:1500;display:none;background:var(--bg);color:var(--text);overflow:auto}
+.exec-view.open{display:block}
+.exec-shell{max-width:1420px;margin:0 auto;padding:22px clamp(14px,3vw,34px) 40px}
+.exec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.exec-head h2{font-size:clamp(1.4rem,2.6vw,2.1rem);margin:4px 0 0}
+.exec-body{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+.exec-nav{display:grid;gap:6px;position:sticky;top:16px}
+.exec-item{display:flex;gap:9px;align-items:flex-start;text-align:start;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:11px;padding:10px 11px;font-size:12.5px;line-height:1.7}
+.exec-item .num{color:var(--gold);font-size:11px;min-width:22px;font-variant-numeric:tabular-nums}
+.exec-item:hover{border-color:var(--gold);color:var(--text)}
+.exec-item.selected{background:var(--gold-soft);border-color:rgba(212,175,55,.55);color:var(--text)}
+.exec-main{min-width:0}
+.exec-answer,.exec-evidence{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.exec-answer h3{font-size:1.15rem;margin:0 0 8px}
+.exec-answer p{color:var(--muted);font-size:13.5px;line-height:1.95;margin:0}
+.exec-evidence{margin-top:12px;background:var(--panel-2)}
+.exec-evidence h4{font-size:1rem;margin:0 0 8px;color:var(--gold)}
+.exec-evidence ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:12.5px;line-height:1.9}
+.exec-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.exec-previews{margin-top:20px}
+.exec-previews .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.exec-preview{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.exec-preview h4{font-size:14px;margin:0 0 6px}
+.exec-preview p{color:var(--muted);font-size:12px;line-height:1.9;margin:0}
+.exec-preview .badge{margin-top:8px}
+.exec-panel[hidden]{display:none}
+.exec-evidence[hidden],.ghost-btn[hidden]{display:none!important}
+.table-scroll[tabindex="0"]:focus-visible,.exec-nav[tabindex="0"]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.exec-open{overflow:hidden}
+@media (max-width:900px){.exec-body{grid-template-columns:1fr}.exec-nav{position:static;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);overflow-x:auto;padding-bottom:6px}}
+html[data-theme="light"] .badge.gold{color:#5F4710}
+html[data-theme="light"] .data-safe,html[data-theme="light"] .callout{color:#2A2118}
+html[data-theme="light"] .data-safe strong,html[data-theme="light"] .callout strong{color:#0B192D}
+html[data-theme="light"] .callout.blue{color:#124B70}
+html[data-theme="light"] .callout.green{color:#145C40}
+html[data-theme="light"] .callout.danger{color:#8C2F2F}
+html[data-theme="light"] .gold-btn{background:var(--gold);color:var(--navy)}
+html[data-theme="light"] .monogram{background:var(--gold);color:#FFFFFF}
+@media print{.exec-view{display:none!important}}
 @media print{
   @page{size:A4;margin:16mm}
   html[data-theme="light"],html[data-theme="dark"]{--bg:#fff!important;--panel:#fff!important;--panel-2:#fff!important;--text:#111!important;--muted:#333!important;--line:#bbb!important;--line-soft:#ddd!important;--gold:#8a6a12!important}

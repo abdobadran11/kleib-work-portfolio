@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="تقرير تنفيذي تفاعلي للمنظومة الإعلامية والرقمية — إصدار تطويري على فرع develop/report">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="تقرير تنفيذي تفاعلي للمنظومة الإعلامية والرقمية — إصدار تطويري غير منشور">
 <title>التقييم الشامل والرؤية التطويرية — تقرير تنفيذي</title>
 <link rel="stylesheet" href="assets/report.css">
 <script defer src="assets/report.js"></script>
@@ -61,7 +62,7 @@
     </div>
 
     <div class="sidebar-foot">
-      إصدار تطويري · فرع <code>develop/report</code><br>
+      إصدار تطويري · غير منشور<br>
       غير منشور · لا يطابق main
     </div>
     <button class="ghost-btn" data-nav-close type="button" style="width:100%;margin-top:14px">إغلاق القائمة</button>
@@ -75,6 +76,7 @@
       </div>
       <div class="topbar-actions">
         <button class="icon-btn" data-theme-toggle type="button"><span data-theme-label>الوضع الداكن</span></button>
+        <button class="ghost-btn" data-exec-open type="button">وضع الاجتماع</button>
         <button class="ghost-btn" data-presentation type="button">عرض تقديمي</button>
         <button class="ghost-btn" data-print type="button">طباعة A4</button>
         <a class="ghost-btn" href="index.html">المعرض</a>
@@ -85,25 +87,27 @@
       <div class="hero-inner">
         <p class="hero-kicker">تقرير مقدم إلى السيد النائب محمد يحيى كليب · إعداد عبدو بدران · 22 ديسمبر 2026</p>
         <h1 id="report-title">التقييم الشامل والرؤية التطويرية<br><em>للمنظومة الإعلامية والرقمية</em></h1>
-        <p class="hero-lead">تقرير تنفيذي وإداري وإعلامي يوضح الوضع عند استلام إدارة صفحة فيسبوك، ونقاط القوة والضعف والمخاطر وفرص التطوير، والأعمال المنفذة والإمكانيات المتاحة، مع فصل صريح بين المنفذ والتجريبي والمقترح. هذا إصدار تطويري على فرع <code>develop/report</code>، ولم يدمج في main ولم يُنشر إنتاجيًا.</p>
+        <p class="hero-lead">تقرير تنفيذي وإداري وإعلامي يوضح الوضع عند استلام إدارة صفحة فيسبوك، ونقاط القوة والضعف والمخاطر وفرص التطوير، والأعمال المنفذة والإمكانيات المتاحة، مع فصل صريح بين المنفذ والتجريبي والمقترح. هذا إصدار تطويري غير منشور، ولم يدمج في main ولم يُنشر إنتاجيًا.</p>
         <div class="hero-meta">
           <span class="badge gold">مرحلة صفر معتمدة</span>
+          <span class="badge gold">دفعة 2 — تقييم/اجتماع</span>
           <span class="badge">تطوير — معاينة فقط</span>
           <span class="badge">RTL / عربي</span>
           <span class="badge">وضعان: فاتح/داكن</span>
         </div>
         <div class="hero-actions">
           <a class="gold-btn" href="#summary">الملخص التنفيذي</a>
+          <button class="ghost-btn" data-exec-open type="button">عرض تنفيذي مختصر</button>
           <button class="ghost-btn" data-presentation type="button">ابدأ عرض التقرير</button>
           <button class="ghost-btn" data-print type="button">تصدير PDF/طباعة</button>
         </div>
-        <div class="cinematic-strip" aria-label="معاينة أغلفة مكتبة الفيديوهات">
-          <figure><img src="assets/media-covers/30min.jpg" alt="غلاف الوثائقي الكامل" loading="eager"><figcaption>الوثائقي الكامل</figcaption></figure>
-          <figure><img src="assets/media-covers/20min.jpg" alt="غلاف نسخة 20 دقيقة" loading="eager"><figcaption>نسخة 20 دقيقة</figcaption></figure>
-          <figure><img src="assets/media-covers/teaser.jpg" alt="غلاف الفيديو التشويقي" loading="eager"><figcaption>التشويقي</figcaption></figure>
-          <figure><img src="assets/media-covers/style-preview.jpg" alt="غلاف معاينة أسلوب المونتاج" loading="eager"><figcaption>معاينة الأسلوب</figcaption></figure>
-          <figure><img src="assets/media-covers/sample-cinematic.jpg" alt="غلاف عينة سينمائية" loading="eager"><figcaption>عينة سينمائية</figcaption></figure>
-          <figure><img src="assets/media-covers/outro.jpg" alt="غلاف الأوترو" loading="eager"><figcaption>الأوترو</figcaption></figure>
+        <div class="cinematic-strip" role="group" aria-label="معاينة أغلفة مكتبة الفيديوهات">
+          <figure><img src="assets/media-covers/30min.jpg" width="960" height="540" alt="غلاف الوثائقي الكامل" loading="lazy" decoding="async">><figcaption>الوثائقي الكامل</figcaption></figure>
+          <figure><img src="assets/media-covers/20min.jpg" width="960" height="540" alt="غلاف نسخة 20 دقيقة" loading="lazy" decoding="async">><figcaption>نسخة 20 دقيقة</figcaption></figure>
+          <figure><img src="assets/media-covers/teaser.jpg" width="960" height="540" alt="غلاف الفيديو التشويقي" loading="lazy" decoding="async">><figcaption>التشويقي</figcaption></figure>
+          <figure><img src="assets/media-covers/style-preview.jpg" width="960" height="540" alt="غلاف معاينة أسلوب المونتاج" loading="lazy" decoding="async">><figcaption>معاينة الأسلوب</figcaption></figure>
+          <figure><img src="assets/media-covers/sample-cinematic.jpg" width="960" height="540" alt="غلاف عينة سينمائية" loading="lazy" decoding="async">><figcaption>عينة سينمائية</figcaption></figure>
+          <figure><img src="assets/media-covers/outro.jpg" width="960" height="540" alt="غلاف الأوترو" loading="lazy" decoding="async">><figcaption>الأوترو</figcaption></figure>
         </div>
       </div>
     </section>
@@ -118,7 +122,7 @@
           <div class="lead-grid">
             <article class="card">
               <h3>الوضع الراهن</h3>
-              <p>مستودع معرض أعمال منظم: 23 صفحة، 69 صورة، 17 مشروعًا، 59 تصميمًا مصوّرًا من 60 مناسبة، وفهرس 35 PDF. الفيديوهات الـ13 في إصدار خاص، وغير موجودة في المستودع العام. الموقع المعلوماتي للنائب منفصل وV1 Beta.</p>
+              <p>مستودع معرض أعمال منظم: 24 صفحة، 69 صورة، 17 مشروعًا، 59 تصميمًا مصوّرًا من 60 مناسبة، وفهرس 35 PDF. الفيديوهات الـ13 في إصدار خاص، وغير موجودة في المستودع العام. الموقع المعلوماتي للنائب منفصل وV1 Beta.</p>
             </article>
             <article class="card">
               <h3>القوة</h3>
@@ -155,7 +159,7 @@
             <table class="data">
               <thead><tr><th>البند</th><th>الوضع الحالي</th><th>المصدر/الحالة</th></tr></thead>
               <tbody>
-                <tr><td>الصفحة/الموقع</td><td>معرض أعمال 23 صفحة؛ موقع النائب المعلوماتي منفصل V1 Beta</td><td>مُتحقّق من الفحص/النشر</td></tr>
+                <tr><td>الصفحة/الموقع</td><td>معرض أعمال 24 صفحة؛ موقع النائب المعلوماتي منفصل V1 Beta</td><td>مُتحقّق من الفحص/النشر</td></tr>
                 <tr><td>الجمهور</td><td>لا توجد بيانات جمهور/متابعين مؤكدة</td><td>بانتظار مصدر Meta/تحليلات</td></tr>
                 <tr><td>المحتوى</td><td>17 مشروعًا، 60 مناسبة/59 صورة، فهرس 35 PDF، 13 فيديو خاص</td><td>مُتحقّق من الحصر/العد</td></tr>
                 <tr><td>معدل النشر</td><td>غير متوفر/غير محسوب</td><td>بانتظار سجل نشر/بيانات</td></tr>
@@ -171,6 +175,28 @@
             </table>
           </div>
           <p class="table-note">الحقول غير المتاحة تُكتب صريحًا ك«بانتظار مصدر» أو «غير متوفر»؛ لا تُستنتج من عدد الصفحات أو المشروعات.</p>
+
+          <div class="sub-section">
+            <h3>تقييم صفحة فيسبوك — 9 محاور</h3>
+            <p>السجل السابق: 19-12-2026/مصدر موصوف 16 CSV + 20 لقطة 18-12-2026، لكن الملفات/اللقطات غير محققة في المسار المفحوص. لا تُدرج نتائج Meta/تفاعل/رسائل أو نسب نجاح غير موثقة.</p>
+            <div class="table-scroll">
+              <table class="data">
+                <thead><tr><th>المحور</th><th>النتيجة/الملاحظة</th><th>التاريخ/المصدر</th><th>حالة التحقق</th><th>الحل/الربط</th><th>مؤشر النجاح</th></tr></thead>
+                <tbody>
+                  <tr><td>إدارة الصفحة/الصلاحيات/الأمان</td><td><span class="badge">بانتظار/لا حكم</span></td><td>19-12-2026/السابق (غير محقق)</td><td>بانتظار صلاحيات/سجل/حالة دوران</td><td>سجل صلاحيات/مسؤول/جلسة مراجعة/أفضل ممارسات — HMOS/إدارة إعلامية/إجراءات</td><td>عدد صلاحيات/حوادث/إصلاحات/مراجعة</td></tr>
+                  <tr><td>الهوية البصرية/جودة المحتوى</td><td><span class="badge">بانتظار/لا حكم</span></td><td>19-12-2026/السابق (غير محقق)</td><td>بانتظار أصول/معاينات/مراجعة</td><td>خط/ألوان/قوالب/معايير/مراجعة — فوكس/60-design/معرض</td><td>الالتزام بالهوية/جودة/مراجعة</td></tr>
+                  <tr><td>انتظام النشر/التخطيط</td><td><span class="badge">بانتظار/لا حكم</span></td><td>19-12-2026/السابق (غير محقق)</td><td>بانتظار سجل/تقويم/إنجاز</td><td>تقويم/إجراءات/قوالب/جدول نشر — 35-PDF/إدارة محتوى</td><td>انتظام/إنجاز/تأخيرات</td></tr>
+                  <tr><td>التفاعل/الوصول/الانتشار العضوي</td><td><span class="badge">بلا أرقام/لا حكم</span></td><td>19-12-2026/السابق (غير محقق)</td><td>بانتظار Meta/تحليلات/تصدير</td><td>لوحة بانتظار مصدر/فلاتر/مقارنات/تدقيق — التقرير/التحليل</td><td>وصول/تفاعل/مقارنة/تدقيق</td></tr>
+                  <tr><td>الرسائل/التعليقات/خدمة المواطنين</td><td><span class="badge">بانتظار/لا حكم</span></td><td>19-12-2026/السابق (غير محقق)</td><td>بانتظار سجل/صلاحيات/مسار</td><td>إجراءات رد/تحويل/أزمات/قوالب — شكاوى/خدمة/إدارة</td><td>زمن رد/حل/تكرار/أولوية</td></tr>
+                  <tr><td>توثيق الفعاليات/الأرشفة</td><td><span class="badge">أرشيف/لا موقع</span></td><td>19-12-2026/السابق + مراجعة أرشيف</td><td>مُتحقّق بالعد/لا موقع مبني</td><td>فهرس/ربط/سياسة تكرار/نسخ — أرشيف فعاليات/35-PDF/HMOS</td><td>فهرس/استعادة/ربط/تكرار</td></tr>
+                  <tr><td>الإنتاج المرئي</td><td><span class="badge">إصدار خاص/13</span></td><td>19-12-2026/السابق + مراجعة وسائط</td><td>مُتحقّق بالعد/SHA/خصوصية</td><td>مكتبة/أغلفة/مشغل محمي/سياسة نشر — إصدار الوسائط/مكتبة</td><td>تشغيل/صلاحيات/موافقة/استقرار</td></tr>
+                  <tr><td>الخدمات الإلكترونية</td><td><span class="badge">بوابات/فحص جزئي</span></td><td>19-12-2026/السابق + فحص جزئي</td><td>بانتظار روابط/اختبار/صلاحيات</td><td>فحص روابط/ربط/فصل عام-داخلي — شكاوى/خريجين/عضوية/HMOS</td><td>روابط/تجربة/خطأ/استمرارية</td></tr>
+                  <tr><td>قياس الأداء/استمرارية العمل</td><td><span class="badge">إطار/لا أرقام</span></td><td>19-12-2026/السابق + مراجعة</td><td>بانتظار مصدر/نسخ/تدقيق</td><td>لوحة/مصدر/فترة/تدقيق/نسخ/مراجعة — التقرير/الأرشيف/المنصة</td><td>اكتمال بيانات/استعادة/مراجعة</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">لا تُصنَّف مشكلة كمثبتة دون دليل/مصدر/سجل/لقطة. البيانات Meta/التفاعل/الرسائل تُضاف فقط عند وصولها مع التاريخ/الفترة/التحقق؛ الحالي: «بانتظار مصدر».</p>
+          </div>
         </section>
 
         <section class="section" id="metrics" aria-labelledby="metrics-title">
@@ -219,7 +245,7 @@
             <span class="count">دليل فحص/عد</span>
           </div>
           <div class="three-col">
-            <article class="card"><h3>بنية موقع ناضجة</h3><p>23 صفحة، 69 صورة، 17 مشروعًا، وتنقل/بحث/فلتر/lightbox، مع <code>check_site.py</code> ينجح: IDs فريدة، RTL، روابط محلية/ملفات.</p><div class="status-row"><span class="badge green">مُتحقّق</span></div></article>
+            <article class="card"><h3>بنية موقع ناضجة</h3><p>24 صفحة، 69 صورة، 17 مشروعًا، وتنقل/بحث/فلتر/lightbox، مع <code>check_site.py</code> ينجح: IDs فريدة، RTL، روابط محلية/ملفات.</p><div class="status-row"><span class="badge green">مُتحقّق</span></div></article>
             <article class="card"><h3>نشر مستقر</h3><p>GitHub Pages يعمل، workflow «Validate and deploy portfolio» بنجاح، وآخر نشر محدد. الصفحات <code>noindex,nofollow</code>.</p><div class="status-row"><span class="badge green">مُتحقّق</span></div></article>
             <article class="card"><h3>شفافية الناقص</h3><p>معرض التصميمات يعلن 59 صورة من 60 مناسبة، وصورة «أحد الشعانين» نص فقط؛ التقييم يفصل ما هو منشور عما هو داخلي.</p><div class="status-row"><span class="badge gold">مُتحقّق</span></div></article>
             <article class="card"><h3>تقييم صفحة فيسبوك سابق</h3><p>6 محاور، إجراءات، مؤشرات، قائمة تحقق 0/8، وحدود فحص موضحة؛ مفيد كنواة، يحتاج مراجعة حية وبيانات Meta.</p><div class="status-row"><span class="badge gold">تقييم سابق</span></div></article>
@@ -241,7 +267,7 @@
               <tbody>
                 <tr><td>المحتوى</td><td>إحصائيات غير محلية، فصل ضعيف بين المنفذ/التجريبي/المقترح في بعض الصفحات.</td><td>تقرير غير مكتمل أو قد يُعمَّم خطأ.</td><td>هيكل بيانات/فصول/وسوم حالة/مصدر وفترة.</td><td>عالية</td><td>موثوقية تنفيذية</td></tr>
                 <tr><td>الهوية/الخط</td><td>Noto وداكن فقط، والألوان في الروح لا بالقيم المطلوبة.</td><td>عدم امتداد بصري/قارئية.</td><td>Cairo + tokens #0B192D/#D4AF37 + light/dark.</td><td>متوسطة</td><td>هوية موحّدة</td></tr>
-                <tr><td>النشر/الفرع</td><td>main فقط، dist-only، لا معاينة/داخل نشر.</td><td>خطر نشر مباشر/صعوبة مراجعة.</td><td>develop/report + preview + CI + بوابة اعتماد.</td><td>عالية</td><td>نشر آمن</td></tr>
+                <tr><td>النشر/الفرع</td><td>main فقط، dist-only، لا معاينة/داخل نشر.</td><td>خطر نشر مباشر/صعوبة مراجعة.</td><td>فرع معاينة منفصل + preview + CI + بوابة اعتماد.</td><td>عالية</td><td>نشر آمن</td></tr>
                 <tr><td>الأرشيف/الفعاليات</td><td>لا موقع مُبنى للأرشيف، والعلاقة بالفيلم 630MB غير محسومة.</td><td>تكرار/فقدان/عدم وضوح.</td><td>فهرس/سياسة تكرار/مذكرة ملكية/ربط اختياري.</td><td>متوسطة</td><td>أرشيف واضح</td></tr>
                 <tr><td>الرسائل/التعليقات</td><td>لا إجراءات/مؤشرات استجابة موثقة.</td><td>فجوة خدمة/قياس.</td><td>إجراءات رد/تحويل/أزمات + مؤشرات.</td><td>عالية</td><td>خدمة موثقة</td></tr>
                 <tr><td>التوثيق</td><td>فهرس/ملخصات، لكن الملفات الأصلية محلية/غير منشورة.</td><td>خطر نسخ/تسريب/نقص تتبع.</td><td>فصل عام/داخلي، سجل نسخ/صلاحيات.</td><td>عالية</td><td>أمان/استمرارية</td></tr>
@@ -261,8 +287,8 @@
           </div>
           <div class="risk-list">
             <article class="card"><div class="risk-icon" aria-hidden="true">1</div><div><h3>Pages عام + noindex</h3><p>noindex يمنع الفهرسة ولا يحمي المحتوى. الصور المسودات/التراخيص قد تكون مكشوفة. الحل: مراجعة حقوق/اعتماد، أو عزل المحتوى الحساس.</p></div><div class="status-row"><span class="badge danger">متبقٍ</span></div></article>
-            <article class="card"><div class="risk-icon" aria-hidden="true">2</div><div><h3>نشر مباشر من main</h3><p>لا فرع معاينة/داخل نشر؛ أي خطأ يصل مباشرة. الحل: فرع develop/report + preview + بوابة اعتماد قبل main.</p></div><div class="status-row"><span class="badge danger">متبقٍ</span></div></article>
-            <article class="card"><div class="risk-icon" aria-hidden="true">3</div><div><h3>وسائط خاصة/محلية</h3><p>الإصدار 13 خاص؛ 4 ملفات في المعرض المحلي تعتمد على /tmp؛ فيلم 630MB/مخازن تحويل. الحل: نسخ/تحقق/سياسة تكرار دون تكرار فوري.</p></div><div class="status-row"><span class="badge gold">يحتاج إدارة</span></div></article>
+            <article class="card"><div class="risk-icon" aria-hidden="true">2</div><div><h3>نشر مباشر من main</h3><p>لا فرع معاينة/داخل نشر؛ أي خطأ يصل مباشرة. الحل: فرع معاينة منفصل + preview + بوابة اعتماد قبل main.</p></div><div class="status-row"><span class="badge danger">متبقٍ</span></div></article>
+            <article class="card"><div class="risk-icon" aria-hidden="true">3</div><div><h3>وسائط خاصة/محلية</h3><p>الإصدار 13 خاص؛ 4 ملفات في المعرض المحلي تعتمد على مسار مؤقت؛ فيلم 630MB/مخازن تحويل. الحل: نسخ/تحقق/سياسة تكرار دون تكرار فوري.</p></div><div class="status-row"><span class="badge gold">يحتاج إدارة</span></div></article>
             <article class="card"><div class="risk-icon" aria-hidden="true">4</div><div><h3>بيانات Meta غير محلية</h3><p>خطر تعبئة أرقام تقديرية أو نسب نتائج سابقة. الحل: «بانتظار المصدر» + تتبع مصدر/فترة + تدقيق.</p></div><div class="status-row"><span class="badge danger">متبقٍ</span></div></article>
             <article class="card"><div class="risk-icon" aria-hidden="true">5</div><div><h3>نسخ/استمرارية/حقوق</h3><p>لم يُتحقق من نسخ مستقلة/صلاحيات صور/صوت. الحل: سجل نسخ/تراخيص/مخزن/مراجعة.</p></div><div class="status-row"><span class="badge gold">يحتاج إدارة</span></div></article>
             <article class="card"><div class="risk-icon" aria-hidden="true">6</div><div><h3>اعتماد على أدوات/أفراد/إجراءات</h3><p>إجراءات/أدوار/استمرارية جزئية. الحل: إجراءات موثقة/تدريب/مراجعة/تدبير بديل.</p></div><div class="status-row"><span class="badge gold">يحتاج إدارة</span></div></article>
@@ -281,7 +307,7 @@
               <thead><tr><th>المشكلة</th><th>الدليل</th><th>الحل</th><th>المشروع</th><th>القيمة الإدارية</th><th>الأولوية</th><th>مؤشر النجاح</th></tr></thead>
               <tbody>
                 <tr><td>لا توجد بيانات Meta مؤكدة</td><td>لا CSV/تقارير؛ ادعاء سابق 16/20 غير محقق</td><td>تسليم/صلاحية وصول + لوحة بانتظار مصدر + تتبع/تدقيق</td><td>التقرير/التحليل</td><td>قرارات موثقة</td><td>عالية</td><td>اكتمال مصادر/تدقيق</td></tr>
-                <tr><td>main فقط/نشر مباشر</td><td>فرع main فقط، dist-only، workflow نشر</td><td>فرع develop/report + preview + CI + بوابة اعتماد</td><td>المنصة</td><td>نشر آمن</td><td>عالية</td><td>معاينة/لا نشر قبل اعتماد</td></tr>
+                <tr><td>main فقط/نشر مباشر</td><td>فرع main فقط، dist-only، workflow نشر</td><td>فرع معاينة منفصل + preview + CI + بوابة اعتماد</td><td>المنصة</td><td>نشر آمن</td><td>عالية</td><td>معاينة/لا نشر قبل اعتماد</td></tr>
                 <tr><td>dist-only/لا مصدر</td><td>لا build/source في المستودع</td><td>مصدر + build + فحص CI</td><td>المنصة</td><td>صيانة/إعادة إنتاج</td><td>متوسطة</td><td>build/check ناجحان</td></tr>
                 <tr><td>تجاوز أفقي/هيرو</td><td>scrollWidth 405/390 و776/768 و1032/1024</td><td>ضبط زخم/هيرو + اختبار عرضي</td><td>UI/UX</td><td>تجربة جوال/لوحي</td><td>متوسطة</td><td>لا تمرير أفقي 360–1024</td></tr>
                 <tr><td>Noto/داكن/قوالب مختلفة</td><td>ملفات الخط/CSS/الحالة</td><td>Cairo + tokens + light/dark</td><td>الهوية/UI</td><td>امتثال/قراءة</td><td>متوسطة</td><td>اختبار الوضعين/التباين</td></tr>
@@ -293,6 +319,29 @@
               </tbody>
             </table>
           </div>
+
+          <div class="sub-section">
+            <h3>مصفوفة الاحتياجات/الحلول — 8 حقول</h3>
+            <p>كل صف يوضح الاحتياج/الدليل/الحل/النموذج/الجاهزية/القيمة/الاعتماد/مؤشر النجاح. لا تُملأ قيمة أو مؤشر بلا دليل؛ الحالة تُحدد بعد الاختبارات.</p>
+            <div class="table-scroll">
+              <table class="data">
+                <thead><tr><th>الاحتياج/الوصف</th><th>الدليل/حالة التحقق</th><th>الحل المقترح</th><th>نموذج التنفيذ المتاح</th><th>حالة الجاهزية</th><th>القيمة الإدارية/الإعلامية</th><th>متطلبات الاعتماد/التشغيل</th><th>مؤشر النجاح</th></tr></thead>
+                <tbody>
+                  <tr><td>بيانات Meta/قياس التفاعل/الرسائل</td><td>لا CSV/تقارير؛ ادعاء سابق 16/20 غير محقق؛ لا صلاحية وصول</td><td>تسليم/صلاحية وصول + لوحة بانتظار مصدر + تتبع/تدقيق + ملاحظات</td><td>التقرير/لوحة بيانات آمنة</td><td>تحتاج مصدر/تنفيذ</td><td>قرارات موثقة/شفافية</td><td>مالك/مركز التنسيق + صلاحية وصول + فترة تحليل</td><td>اكتمال مصادر/تدقيق/تحديث بلا نسب مختلقة</td></tr>
+                  <tr><td>فرع/معاينة/نشر آمن</td><td>main فقط/dist-only/workflow مباشر؛ preview غير موجود</td><td>فرع معاينة منفصل + preview + CI + بوابة اعتماد + منع main قبل الاعتماد</td><td>المنصة/GitHub Actions/Pages preview</td><td>جاهز للتنفيذ</td><td>نشر آمن/تحقيق</td><td>مالك/مركز التنسيق + CI/صلاحيات + مراجعة preview</td><td>معاينة/لا نشر قبل اعتماد/CI أخضر</td></tr>
+                  <tr><td>مصدر/build/dist-only</td><td>لا build/source في المستودع؛ dist-only</td><td>مصدر + build + فحص CI + نشر preview</td><td>المنصة/build/CI</td><td>مقترح</td><td>صيانة/إعادة إنتاج</td><td>فريق/مالك + صلاحية repo/build</td><td>build/check ناجحان/مصدر جاهز</td></tr>
+                  <tr><td>تجاوز أفقي/هيرو</td><td>scrollWidth 405/390/776/768/1032/1024 (سابق)</td><td>ضبط زخم/هيرو + اختبار 360–1920 + مقارنة قبل/بعد</td><td>UI/UX/CSS/Playwright</td><td>مُنفذ/مُختبر (معاينة)</td><td>تجربة/قابلية قراءة</td><td>لا يحتاج موافقة خاصة؛ مالك/Design للمراجعة</td><td>0 تجاوز أفقي 360–1920/لا تكسر هيكل</td></tr>
+                  <tr><td>Noto/داكن/قوالب مختلفة</td><td>ملفات الخط/CSS/الحالة/Noto في الأقسام</td><td>Cairo + tokens + light/dark + اختبار تباين/وضعين</td><td>الهوية/UI/report.css/fonts</td><td>مُنفذ في التقرير/تباين لاحق</td><td>امتثال/وضوح/علامة</td><td>مالك/Design + اختيار خط/ألوان</td><td>اختبار وضعين/تباين/لا تجاوز</td></tr>
+                  <tr><td>عرض/طباعة/اجتماع</td><td>CSS/JS الحالي؛ عرض 21 شريحة/A4؛ معاينة اجتماع/معاينات مطلوبة</td><td>وضع اجتماع/عرض/طباعة PDF + معاينات/تنقل مباشر + رجوع</td><td>التقرير/report.js/report.css</td><td>مُنفذ/يختبار</td><td>تجربة اجتماع/طباعة/توثيق</td><td>مالك/مركز التنسيق + اختبار هاتف/كمبيوتر</td><td>21 شريحة/طباعة A4/وضع اجتماع/PDF سليم</td></tr>
+                  <tr><td>وسائط خاصة/مصدر دائم</td><td>13 خاص/4 نسخ على مسار مؤقت/630MB/لا كتابة في الأقراص المتاحة/sudo كلمة مرور</td><td>نقل/ربط إلى مسار دائم + مشغل محمي/سياسة نشر + خطة تصدير/إصدار</td><td>مكتبة/مشغل محلي + إصدار خاص</td><td>يحتاج قرار تخزين/صلاحيات</td><td>مكتبة/اجتماع/أرشفة</td><td>مالك/حقوق/صلاحيات + مسار دائم قابل للكتابة</td><td>تشغيل/استقرار/صلاحيات/0 رفع تكراري</td></tr>
+                  <tr><td>صور مسودات/تراخيص</td><td>README/حالة الصور/مسودات؛ لا سجل تراخيص مكتمل</td><td>سجل تراخيص/مراجعة/استبدال أو حذف/موافقة</td><td>Legal/Content/معرض</td><td>مقترح</td><td>تقليل مخاطر/امتثال</td><td>مالك+حقوق/مسؤول تراخيص/مراجعة</td><td>تراخيص/اعتماد/0 مسودة منشورة</td></tr>
+                  <tr><td>أرشيف/فعاليات/موقع غير محسوم</td><td>9/32/4/0/5MB صغيرة + 752/415/101/450/220/108MB أكبر/لا موقع مبني</td><td>مذكرة ملكية/فهرس/ربط/سياسة تكرار/تأكيد موقع + ربط صور/فيديوهات/منشورات</td><td>الأرشيف/35-PDF/HMOS</td><td>جزئي/قرار</td><td>تنظيم/أرشفة/بدون تكرار</td><td>مالك/مركز التنسيق + صلاحية قراءة/فهرس/تكرار</td><td>تحقق/فهرس/0 نسخ مكررة/ربط صور/فيديو/منشور</td></tr>
+                  <tr><td>اختبارات/أداء/إتاحة/خصوصية/روابط/طباعة</td><td>فحص محلي/11/11/19/19/privacy 0 بعد الإصلاح؛ Lighthouse/axe/تباين/روابط/PDF/هاتف/كمبيوتر قيد</td><td>Lighthouse/axe/تباين/روابط خارجية/PDF/هاتف/كمبيوتر + تصحيح + تقرير</td><td>Playwright/Lighthouse/axe/PDF</td><td>قيد التنفيذ/مُنفذ جزئيًا</td><td>ثقة/امتثال/قرار</td><td>فريق/مالك/مركز التنسيق + الأدوات/صلاحيات</td><td>0 تسريب/0 خطأ/نتائج/إصلاحات/قبول</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">الجاهزية/القيمة/المؤشر تُحدد بعد الاختبارات؛ لا تُجمع بيانات Meta ولا نسب/مدد/تكاليف غير موثقة.</p>
+          </div>
         </section>
 
         <section class="section" id="achievements" aria-labelledby="achievements-title">
@@ -301,7 +350,7 @@
             <span class="count">حقيقية/منفذة/تجريبية</span>
           </div>
           <div class="three-col">
-            <article class="card"><div class="status-row"><span class="badge green">جاهز كمعرض</span></div><h3>معرض الأعمال/التقرير</h3><p>23 صفحة، 69 صورة، 17 مشروعًا، بحث/فلتر/lightbox، و<code>check_site.py</code> PASS.</p></article>
+            <article class="card"><div class="status-row"><span class="badge green">جاهز كمعرض</span></div><h3>معرض الأعمال/التقرير</h3><p>24 صفحة، 69 صورة، 17 مشروعًا، بحث/فلتر/lightbox، و<code>check_site.py</code> PASS.</p></article>
             <article class="card"><div class="status-row"><span class="badge gold">تقييم سابق</span></div><h3>تقييم صفحة فيسبوك</h3><p>6 محاور/إجراءات/قائمة 0/8؛ يحتاج مراجعة حية وبيانات Meta.</p></article>
             <article class="card"><div class="status-row"><span class="badge green">فهرس جاهز</span></div><h3>المستندات</h3><p>فهرس 9+9+17=35 PDF ومراجع/مقترح؛ الملفات الأصلية محلية.</p></article>
             <article class="card"><div class="status-row"><span class="badge green">جاهز مع ناقص</span></div><h3>معرض التصميمات</h3><p>60 مناسبة/59 صورة، فلاتر/search/lightbox، ناقص معلن.</p></article>
@@ -321,7 +370,7 @@
           <div class="callout" style="margin-bottom:16px">
             <strong>خصوصية/تشغيل:</strong> المكتبة خاصة/محمية. لا تُظهر روابط المستودع/الإصدار في النسخة العامة، ولا تشغيل تلقائي، ولا إعادة رفع. المعاينة الفيديوية عبر سطح منفصل/محمي. الأغلفة/الأوصاف/المدد أدناه للتعريف فقط.
           </div>
-          <div class="filters" data-media-filter aria-label="تصفية مكتبة الفيديوهات">
+          <div class="filters" role="group" data-media-filter aria-label="تصفية مكتبة الفيديوهات">
             <button class="filter selected" type="button" data-filter="all">الكل</button>
             <button class="filter" type="button" data-filter="film">أفلام/مونتاج</button>
             <button class="filter" type="button" data-filter="sample">تشويقي/عينات</button>
@@ -333,55 +382,55 @@
           </div>
           <div class="media-grid" id="media-grid">
             <article class="media-card" data-media-card data-media-category="film">
-              <div class="cover"><img src="assets/media-covers/30min.jpg" alt="غلاف الوثائقي الكامل" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/30min.jpg" width="960" height="540" alt="غلاف الوثائقي الكامل" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>الوثائقي الكامل</h3><div class="meta"><span>30:00</span><span>~357.8 MB</span><span>H.264/1080p/30</span></div><p class="desc">المونتاج الكامل صامت، 1800 ثانية.</p><div class="foot"><span class="badge">خاص/محمي</span><span>نسخة كاملة</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="film">
-              <div class="cover"><img src="assets/media-covers/20min.jpg" alt="غلاف نسخة 20 دقيقة" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/20min.jpg" width="960" height="540" alt="غلاف نسخة 20 دقيقة" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>نسخة 20 دقيقة</h3><div class="meta"><span>20:00</span><span>~260.3 MB</span><span>H.264/1080p/30</span></div><p class="desc">نسخة مختصرة للعرض/المراجعة.</p><div class="foot"><span class="badge">خاص/محمي</span><span>نسخة</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="film">
-              <div class="cover"><img src="assets/media-covers/15min.jpg" alt="غلاف نسخة 15 دقيقة" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/15min.jpg" width="960" height="540" alt="غلاف نسخة 15 دقيقة" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>نسخة 15 دقيقة</h3><div class="meta"><span>15:00</span><span>~233.5 MB</span><span>H.264/1080p/30</span></div><p class="desc">نسخة متوسطة الطول.</p><div class="foot"><span class="badge">خاص/محمي</span><span>نسخة</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="film">
-              <div class="cover"><img src="assets/media-covers/12min.jpg" alt="غلاف نسخة 12 دقيقة" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/12min.jpg" width="960" height="540" alt="غلاف نسخة 12 دقيقة" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>نسخة 12 دقيقة</h3><div class="meta"><span>12:00</span><span>~184.3 MB</span><span>H.264/1080p/30</span></div><p class="desc">نسخة مختصرة إضافية.</p><div class="foot"><span class="badge">خاص/محمي</span><span>نسخة</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="film">
-              <div class="cover"><img src="assets/media-covers/08min.jpg" alt="غلاف نسخة 8 دقائق" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/08min.jpg" width="960" height="540" alt="غلاف نسخة 8 دقائق" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>نسخة 8 دقائق</h3><div class="meta"><span>08:00</span><span>~122.8 MB</span><span>H.264/1080p/30</span></div><p class="desc">أقصر نسخة تعريفية.</p><div class="foot"><span class="badge">خاص/محمي</span><span>نسخة</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="sample">
-              <div class="cover"><img src="assets/media-covers/teaser.jpg" alt="غلاف التشويقي" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/teaser.jpg" width="960" height="540" alt="غلاف التشويقي" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>الفيديو التشويقي</h3><div class="meta"><span>00:32</span><span>~22.8 MB</span><span>H.264/1080p/30</span></div><p class="desc">32 ثانية من أقوى المشاهد.</p><div class="foot"><span class="badge">خاص/محمي</span><span>تشويقي</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="sample">
-              <div class="cover"><img src="assets/media-covers/style-preview.jpg" alt="غلاف معاينة أسلوب المونتاج" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/style-preview.jpg" width="960" height="540" alt="غلاف معاينة أسلوب المونتاج" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>معاينة أسلوب المونتاج</h3><div class="meta"><span>00:43</span><span>~28.6 MB</span><span>H.264/1080p/30</span></div><p class="desc">43 ثانية تعرض الخطة البصرية/الحركية.</p><div class="foot"><span class="badge">خاص/محمي</span><span>عينة أسلوب</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="sample">
-              <div class="cover"><img src="assets/media-covers/sample-cinematic.jpg" alt="غلاف العينة السينمائية" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/sample-cinematic.jpg" width="960" height="540" alt="غلاف العينة السينمائية" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>عينة سينمائية</h3><div class="meta"><span>00:28</span><span>~20.5 MB</span><span>H.264/1080p/30</span></div><p class="desc">28 ثانية بنمط سينمائي هادئ.</p><div class="foot"><span class="badge">خاص/محمي</span><span>عينة</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="sample">
-              <div class="cover"><img src="assets/media-covers/sample-editorial.jpg" alt="غلاف العينة التحريرية" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/sample-editorial.jpg" width="960" height="540" alt="غلاف العينة التحريرية" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>عينة تحريرية</h3><div class="meta"><span>00:29</span><span>~16.6 MB</span><span>H.264/1080p/30</span></div><p class="desc">29 ثانية بنمط تحريري.</p><div class="foot"><span class="badge">خاص/محمي</span><span>عينة</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="sample">
-              <div class="cover"><img src="assets/media-covers/sample-trailer.jpg" alt="غلاف عينة التريلر" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/sample-trailer.jpg" width="960" height="540" alt="غلاف عينة التريلر" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>عينة تريلر</h3><div class="meta"><span>00:26</span><span>~20.6 MB</span><span>H.264/1080p/30</span></div><p class="desc">26 ثانية بنمط تريلر.</p><div class="foot"><span class="badge">خاص/محمي</span><span>عينة</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="intro">
-              <div class="cover"><img src="assets/media-covers/intro-archive.jpg" alt="غلاف انترو الأرشييف" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/intro-archive.jpg" width="960" height="540" alt="غلاف انترو الأرشييف" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>انترو — نسخة الأرشييف</h3><div class="meta"><span>00:25</span><span>~13.1 MB</span><span>H.264/1080p/30</span></div><p class="desc">25 ثانية صامتة.</p><div class="foot"><span class="badge">خاص/محمي</span><span>انترو</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="intro">
-              <div class="cover"><img src="assets/media-covers/intro-revised.jpg" alt="غلاف انترو A المعدل" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/intro-revised.jpg" width="960" height="540" alt="غلاف انترو A المعدل" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>انترو A — النسخة المعدلة</h3><div class="meta"><span>00:25</span><span>~15.8 MB</span><span>H.264/1080p/30</span></div><p class="desc">25 ثانية صامتة، نسخة معدلة.</p><div class="foot"><span class="badge">خاص/محمي</span><span>انترو</span></div></div>
             </article>
             <article class="media-card" data-media-card data-media-category="intro">
-              <div class="cover"><img src="assets/media-covers/outro.jpg" alt="غلاف الأوترو" loading="eager"><span class="badge gold">1080p</span></div>
+              <div class="cover"><img src="assets/media-covers/outro.jpg" width="960" height="540" alt="غلاف الأوترو" loading="lazy" decoding="async">><span class="badge gold">1080p</span></div>
               <div class="body"><h3>أوترو</h3><div class="meta"><span>00:08</span><span>~3.9 MB</span><span>H.264/1080p/30</span></div><p class="desc">8 ثوانٍ صامتة.</p><div class="foot"><span class="badge">خاص/محمي</span><span>خاتمة</span></div></div>
             </article>
           </div>
@@ -409,7 +458,7 @@
             <table class="data">
               <thead><tr><th>الفئة</th><th>العدد/الحجم</th><th>المسار/الحالة</th><th>الاعتماد/الملاحظات</th></tr></thead>
               <tbody>
-                <tr><td>مجلدات فعاليات مستجوبة</td><td>9</td><td>/home/storm/Videos/فعاليات</td><td>مُتحقّق من العد</td></tr>
+                <tr><td>مجلدات فعاليات مستجوبة</td><td>9</td><td>مسار محلي غير معروض</td><td>مُتحقّق من العد</td></tr>
                 <tr><td>صور</td><td>32</td><td>نفس المسار</td><td>مُتحقّق من العد</td></tr>
                 <tr><td>تقارير JSON</td><td>4</td><td>نفس المسار</td><td>تقارير معالجة صور/علامات</td></tr>
                 <tr><td>فيديوهات</td><td>0</td><td>—</td><td>لا فيديوهات في هذا الأرشيف</td></tr>
@@ -417,8 +466,19 @@
                 <tr><td>موقع فعاليات HTML/Build</td><td>0/غير موجود</td><td>لم يُوجد في المسار المفحوص</td><td>بانتظار تأكيد المالك</td></tr>
                 <tr><td>فيلم عمل 630MB</td><td>1 ملف/630MB</td><td>مشروع HyperFrames/غير منشور</td><td>العلاقة بالنسخة الـ30 غير محسومة</td></tr>
                 <tr><td>معرض التصميمات</td><td>60/59 صورة</td><td>dist/assets/gallery</td><td>مناسبات/تصميمات، لا منشورات</td></tr>
+                <tr><td>أرشيف أكبر/قراءة فقط</td><td>752/415/101/32/1/719/450/220/108</td><td>مسار قراءة فقط/غير معروض</td><td>مُتحقّق بالمراجعة/لا تكرار/لا نسخ</td></tr>
+                <tr><td>موقع/منشورات فعاليات</td><td>0/غير موجود</td><td>لم يُوجد/غير محسوم</td><td>بانتظار تأكيد المالك/لا نسخة مكررة</td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="sub-section">
+            <h3>حصر أرشيف الفعاليات في الدفعة 2</h3>
+            <p>عند تجميع المسارات/المشروعات ذات الصلة: أرشيف أكبر قراءة فقط 752 ملفًا/415MB/101 مجلدًا/32 فيديو mp4/1 mp3/719 صورة/450 ملفًا فريدًا/220 مجموعة مكررة/108MB توفير. الأرشيف المحلي الصغير 9 مجلدات/32 صورة/4 JSON/0 فيديو/5MB. لا يوجد موقع HTML/Build/منشورات مرتبط. السجلات/النسخ الاحتياطية/صور POMS/مشاريع HyperFrames ليست موقع فعاليات.</p>
+            <ul>
+              <li><strong>لا تكرار/حذف/نقل:</strong> لم نُنشئ موقعًا مكررًا/لم ننقل/لا أعدنا رفع/لم نحذف أصلًا؛ التخزين الدائم غير قابل للكتابة من الجهاز.</li>
+              <li><strong>مقترح بعد موافقة:</strong> مذكرة ملكية/فهرس/ربط صور/فيديوهات/منشورات/سياسة تكرار/فحص 220 مجموعة/استخدام الأرشيف الأكبر أو الصغير بحسب المسؤولية.</li>
+              <li><strong>القرار:</strong> تأكيد الموقع/الملكية/علاقة فيلم 630MB/الأرشيف/سياسة النسخ قبل أي ربط.</li>
+            </ul>
           </div>
           <p class="table-note">لا بيانات شخصية تُنشر. الأرشيف يمكن أن يبقى مستقلًا؛ ربطه بالتقرير اختياري بعد تأكيد المالك.</p>
         </section>
@@ -475,7 +535,7 @@
                 <tr><td>استمارة العضوية</td><td>واجهة منشورة/مرجعية</td><td>خدمة/نموذج/تصميم</td><td>عدم التعديل</td></tr>
                 <tr><td>HAWAMDIYA MEDIA OS</td><td>نسخة تجريبية/Pages preview</td><td>إدارة إعلام/أرشيف/أنظمة</td><td>عدم التعديل/مراجعة منفصلة</td></tr>
                 <tr><td>hawamdiya-media</td><td>مشروع/صفحة</td><td>دعم/توثيق/واجهات</td><td>عدم التعديل</td></tr>
-                <tr><td>معرض/تقرير kleib-work-portfolio</td><td>منشور/noindex، 23 صفحة</td><td>مادة/بنى للترحيل إلى التقرير</td><td>فرع تطوير فقط</td></tr>
+                <tr><td>معرض/تقرير kleib-work-portfolio</td><td>منشور/noindex، 24 صفحة</td><td>مادة/بنى للترحيل إلى التقرير</td><td>فرع تطوير فقط</td></tr>
                 <tr><td>مكتبة الوسائط الخاصة</td><td>إصدار خاص/13 ملفًا</td><td>مكتبة أفلام/وسائط</td><td>لا تغيير خصوصية/لا رفع تكراري</td></tr>
               </tbody>
             </table>
@@ -581,14 +641,27 @@
                 <tr><td>RTL/النقل/القائمة/البحث/الفلاتر</td><td><span class="badge green">PASS</span></td><td>21 قسم/رابط؛ فلاتر 5/5/3/13؛ بحث «20» = 1؛ الوضع الداكن→الفاتح يبقى بعد الإعادة؛ قائمة الهاتف فتح/إغلاق.</td></tr>
                 <tr><td>الوسائط/الأغلفة/الفلاتر</td><td><span class="badge green">PASS</span></td><td>13/13 بطاقة، 19/19 صورة محمّلة (6 هيرو + 13 غلاف)، 0 وسوم video، 0 روابط مستودعات/إصدار خاص.</td></tr>
                 <tr><td>العرض التقديمي</td><td><span class="badge green">PASS</span></td><td>شريحة 1/21 ← 2/21، ArrowRight/Escape، aria-hidden false/exit.</td></tr>
-                <tr><td>الطباعة A4</td><td><span class="badge green">PASS</span></td><td>Sidebar/topbar none، body #111، hero أبيض؛ القسم الأول avoid والبقية page؛ البطاقات بيضاء/حد رمادي.</td></tr>
-                <tr><td>أداء/تباين/إتاحة</td><td><span class="badge gold">غير مُنجز بعد</span></td><td>Lighthouse/axe/تباين/محاكاة جهاز لم تُنفذ بعد؛ الأداء/الإتاحة ليست موثقة الآن.</td></tr>
-                <tr><td>روابط/تحقق/خصوصية</td><td><span class="badge green">PASS</span></td><td>check_site: 24 صفحة/IDs فريدة/روابط محلية؛ node --check؛ 0 github/source/private release/video؛ 57 ID فريد؛ index link/CTA وبدون تجاوز.</td></tr>
-                <tr><td>المعرض الأصلي/الروابط</td><td><span class="badge green">PASS</span></td><td>index 390/1440 بدون تجاوز؛ رابط التقرير في القائمة والCTA؛ 11/11 صورة في 1440 و5/11 في 390 (lazy).</td></tr>
+                <tr><td>الطباعة/PDF فعلية</td><td><span class="badge green">PASS</span></td><td>PDF 41 صفحة/9.29MB/عنوان التقرير؛ print body #fff/#111، sidebar/topbar none، القسم الأول avoid والثاني page؛ 19/19 صورة بعد التمرير/لا تالفة.</td></tr>
+                <tr><td>Lighthouse/أداء/PDF</td><td><span class="badge green">PASS</span></td><td>Lighthouse 1440: perf 80/a11y 100/bp 100/SEO 63؛ FCP/LCP 1.4s/TBT 830ms/CLS 0/interactive 2.7s؛ 404 favicon/صور بلا أبعاد مُعالجان؛ SEO 63 بسبب noindex/nofollow مقصود (غير منشور)، لا عيب محتوى.</td></tr>
+                <tr><td>axe/تباين/هاتف/لوحة اجتماع</td><td><span class="badge green">PASS</span></td><td>Axe 0 انتهاكات في داكن/فاتح 1440 و390/30 passes؛ التباين 53/52/2 عقد غير محدد بسبب تدرجات الخلفية؛ تدقيق يدوي للنصوص/الوضعين: 0 فشل (نص عادي ≥4.5/كبير ≥3). المعاينة: 7/7 محاور/8 معاينات/0 تجاوز 390/تفاصيل→رجوع/Escape/قائمة هاتف.</td></tr>
+                <tr><td>مصفوفة 8 حقول/9 محاور فيسبوك</td><td><span class="badge green">PASS</span></td><td>9 محاور/9 صفوف/تاريخ ومصدر/تحقق/حل/مؤشر؛ مصفوفة 8 حقول/10 صفوف/نموذج/جاهزية/قيمة/اعتماد/مؤشر؛ لا أرقام Meta/نسب/مدد/تكاليف مختلقة.</td></tr>
+                <tr><td>خصوصية/مسح/روابط</td><td><span class="badge green">PASS</span></td><td>29 ملفًا نصيًا (HTML/CSS/JS/JSON): 0 hits لمسارات/فرع/إصدار خاص/أسرار/بريد/هاتف/استضافة داخلية؛ 13 غلاف تقرير بلا EXIF؛ 83 صورة عامة/59 Software EXIF/0 GPS/بيانات شخصية مُلاحظة؛ التقرير 0 روابط خارجية؛ index 5/5 HTTP 200؛ check_site 24/IDs/روابط.</td></tr>
+                <tr><td>أرشيف/وسائط/مسار مؤقت/630MB</td><td><span class="badge gold">جزئي/قيد</span></td><td>752/415/101/450/220/108MB للأرشيف الأكبر/9/32/4/0/5MB للصغير/لا موقع/لا تكرار/لا حذف/لا رفع؛ 13/13 غلاف/وصف/مدة/SHA؛ 4 نسخ على مسار مؤقت/لا كتابة في الأقراص المتاحة/sudo كلمة مرور؛ 630MB/العلاقة غير محسومة. يحتاج قرار/مسار دائم.</td></tr>
+                <tr><td>روابط/تحقق/خصوصية</td><td><span class="badge green">PASS</span></td><td>check_site: 24 صفحة/IDs فريدة/روابط محلية؛ node --check؛ 0 github/source/private release/video؛ 57 ID فريد؛ index link/CTA وبدون تجاوز؛ 0 روابط خارجية في التقرير.</td></tr>
+                <tr><td>المعرض الأصلي/الروابط</td><td><span class="badge green">PASS</span></td><td>index 390/1440 بدون تجاوز؛ رابط التقرير في القائمة والCTA؛ 11/11 صورة في 1440 و5/11 في 390 (lazy)؛ 5 روابط خارجية كلها 200.</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note">النتائج أعلاه فعلية للدفعة 1؛ الأداء/التباين/axe لم يُنفذ بعد، ولا تُعد الاختبارات مكتملة قبل إكمالها.</p>
+          <div class="sub-section">
+            <h3>فحص خصوصية جميع الملفات العامة</h3>
+            <p>مسح 29 ملفًا نصيًا (HTML/CSS/JS/JSON) مع أنماط: مسارات محلية، فرع/إصدار خاص، روابط مستودعات، مفاتيح/رموز، بريد/هاتف، واستضافة داخلية: 0 matches. الصور: 83 ملفًا/59 بوسم Software/0 GPS/0 بيانات شخصية مُلاحظة/13 غلاف تقرير بلا EXIF. الروابط: التقرير 0 خارجية/المعرض 5/5 HTTP 200. check_site: 24 صفحة/IDs فريدة/روابط وملفات محلية.</p>
+            <ul>
+              <li><strong>ما نُفّذ:</strong> مسح كل ملفات HTML/CSS/JS/JSON العامة، وفحص EXIF/GPS/Software للصور، وفحص الروابط الخارجية/الداخلية، وتشغيل check_site/node --check/JSON.</li>
+              <li><strong>الحدود/القرار:</strong> 59 صورة في المعرض تحمل Software EXIF (بلا GPS/بيانات شخصية)؛ يُنصح بتنظيف البيانات الوصفية قبل إعادة النشر/الاستخدام الخارجي، دون حذف/تعديل الأصل إلا بقرار المالك. مسار التخزين الدائم/النسخ المؤقتة/علاقة فيلم 630MB يحتاجان قرارًا.</li>
+              <li><strong>دون كشف:</strong> لا مسارات محلية/فرع/إصدار خاص/روابط مستودعات/بيانات مواطنين/مستندات داخلية في ملفات التقرير العامة بعد المسح.</li>
+            </ul>
+          </div>
+          <p class="table-note">النتائج فعلية للدفعة 1/2؛ Lighthouse/axe/PDF/روابط/صور/هاتف مكتملة؛ SEO 63 بسبب noindex مقصود (غير منشور)؛ 59 صورة/Software EXIF مسجلة بلا GPS/بيانات شخصية؛ مسار التخزين الدائم/النسخ المؤقتة/630MB/الأرشيف يحتاج قرارًا؛ لا نسب/مدد/تكاليف مختلقة.</p>
         </section>
 
         <section class="section" id="decisions" aria-labelledby="decisions-title">
@@ -600,7 +673,7 @@
             <table class="data">
               <thead><tr><th>القرار</th><th>الخيارات/التوصية</th><th>المعتمد</th></tr></thead>
               <tbody>
-                <tr><td>بنية العرض/الفرع</td><td>تطوير على develop/report + preview؛ التوصية: نعم، مع منع main/النشر</td><td>مالك/مركز التنسيق</td></tr>
+                <tr><td>بنية العرض/الفرع</td><td>تطوير على فرع معاينة منفصل + preview؛ التوصية: نعم، مع منع main/النشر</td><td>مالك/مركز التنسيق</td></tr>
                 <tr><td>نشر الوسائط</td><td>خاص/محمي للآن؛ النشر العام بعد الحقوق/الاعتماد</td><td>مالك</td></tr>
                 <tr><td>بيانات Meta</td><td>تسليم ملفات/صلاحية وصول؛ أو تقرير بلا أرقام/بانتظار مصدر</td><td>مالك</td></tr>
                 <tr><td>حقوق الصور/التراخيص</td><td>مراجعة/اعتماد قبل النشر/استبدال أو حذف المسودات</td><td>مالك+حقوق</td></tr>
@@ -665,6 +738,131 @@
     </div>
   </div>
   <div class="stage-progress"><div id="stage-progress-fill"></div></div>
+</div>
+
+<div class="exec-view" id="exec-view" role="dialog" aria-modal="true" aria-labelledby="exec-title" aria-hidden="true">
+  <div class="exec-shell">
+    <header class="exec-head">
+      <div>
+        <p class="eyebrow">وضع الاجتماع / عرض تنفيذي مختصر</p>
+        <h2 id="exec-title">الوضع/القوة/الضعف/التطوير/الأعمال/الإمكانيات/القرارات</h2>
+      </div>
+      <button class="icon-btn" data-exec-close type="button" aria-label="إغلاق وضع الاجتماع">✕</button>
+    </header>
+
+    <div class="exec-body">
+      <nav class="exec-nav" aria-label="المحاور التنفيذية">
+        <button class="exec-item selected" type="button" data-exec-item="status"><span class="num">01</span>الوضع عند الاستلام</button>
+        <button class="exec-item" type="button" data-exec-item="strengths"><span class="num">02</span>نقاط القوة</button>
+        <button class="exec-item" type="button" data-exec-item="weaknesses"><span class="num">03</span>نقاط الضعف/المخاطر المثبتة</button>
+        <button class="exec-item" type="button" data-exec-item="needs"><span class="num">04</span>ما يحتاج تطويرًا</button>
+        <button class="exec-item" type="button" data-exec-item="work"><span class="num">05</span>الأعمال المنفذة</button>
+        <button class="exec-item" type="button" data-exec-item="capabilities"><span class="num">06</span>الإمكانيات/الحلول/القيمة</button>
+        <button class="exec-item" type="button" data-exec-item="resources"><span class="num">07</span>الصلاحيات/الموارد/القرارات</button>
+      </nav>
+
+      <div class="exec-main">
+        <article class="exec-panel" data-exec-panel="status">
+          <div class="exec-answer"><h3>الوضع عند الاستلام</h3><p>المعرض 24 صفحة/69 صورة/17 مشروعًا/59 تصميمًا من 60 مناسبة. الموقع المعلوماتي للنائب منفصل V1 Beta. لا توجد بيانات جمهور/تفاعل/رسائل مؤكدة. التقييم السابق 19-12-2026 يعتمد على 16 CSV/20 لقطة 18-12-2026، وهي غير محققة محليًا.</p></div>
+          <div class="exec-evidence" hidden><h4>الأدلة/التحقق/الجاهزية/الاعتماد/المؤشر</h4><ul>
+            <li><strong>دليل:</strong> check_site 24 صفحة/IDs فريدة/روابط محلية؛ 13 فيديو خاص/1,240.31MB/13-13 SHA؛ أرشيف فعاليات 752/415MB/101 مجلدًا (قراءة فقط) مع 450 فريد/220 مجموعة مكررة/108MB توفير.</li>
+            <li><strong>تحقق:</strong> فحص محلي/عد؛ بيانات Meta/التفاعل/الرسائل غير مُسلَّمة؛ لا موقع فعاليات مبني.</li>
+            <li><strong>جاهزية:</strong> بنية/محتوى جاهز؛ قياس بانتظار مصدر.</li>
+            <li><strong>اعتماد/تشغيل:</strong> مالك/مركز التنسيق؛ تسليم بيانات/صلاحية وصول.</li>
+            <li><strong>مؤشر:</strong> اكتمال مصادر/تدقيق/تحديث الحالة.</li>
+          </ul></div>
+          <div class="exec-actions"><button class="ghost-btn" type="button" data-exec-details>الأدلة/التفاصيل</button><button class="ghost-btn" type="button" data-exec-back hidden>رجوع للعرض</button></div>
+        </article>
+
+        <article class="exec-panel" data-exec-panel="strengths" hidden>
+          <div class="exec-answer"><h3>نقاط القوة</h3><p>بنية سليمة وفحص ناجح ونشر Pages مستقر وnoindex وشفافية في الناقص ومكتبة فيديوهات مطابقة وأرشيف منظم وحزم 35 PDF/فوكس/60 تصميم وفصل واضح بين المنفذ/التجريبي/المقترح.</p></div>
+          <div class="exec-evidence" hidden><h4>الأدلة/التحقق/الجاهزية/الاعتماد/المؤشر</h4><ul>
+            <li><strong>دليل:</strong> 11/11 E2E؛ 19/19 صورة؛ فلاتر 5/5/3/13؛ 13/13 SHA؛ 59/60؛ 9+9+17=35؛ 9/32/4/0/5 صغيرة؛ 752/450/220/108 للأرشيف الأكبر.</li>
+            <li><strong>تحقق:</strong> اختبارات محلية/عد؛ لا أرقام engagement/تفاعل.</li>
+            <li><strong>جاهزية:</strong> مُتحقّق/مُنفذ.</li>
+            <li><strong>اعتماد/تشغيل:</strong> لا يحتاج موافقة خاصة للاستخدام الداخلي؛ النشر العام يحتاج حقوق.</li>
+            <li><strong>مؤشر:</strong> استمرار فحص/لا انهيار/حفظ النقاط.</li>
+          </ul></div>
+          <div class="exec-actions"><button class="ghost-btn" type="button" data-exec-details>الأدلة/التفاصيل</button><button class="ghost-btn" type="button" data-exec-back hidden>رجوع للعرض</button></div>
+        </article>
+
+        <article class="exec-panel" data-exec-panel="weaknesses" hidden>
+          <div class="exec-answer"><h3>نقاط الضعف/المخاطر المثبتة</h3><p>لا توجد مشكلة تفاعل/رسائل مثبتة بلا بيانات. ما هو موثق: main فقط/dist-only، dist-only، صور مسودات/تراخيص غير مُتحققة، أربع نسخ قصيرة على مسار مؤقت، أرشيف مكرر/220 مجموعة، لا موقع فعاليات مبني؛ اختبارات الأداء/الإتاحة/الروابط/PDF مكتملة (Lighthouse 80/100/100/63، axe 0، PDF 41/9.29MB)، والباقي: مسار مؤقت/أرشيف/630MB/قرارات.</p></div>
+          <div class="exec-evidence" hidden><h4>الأدلة/التحقق/الجاهزية/الاعتماد/المؤشر</h4><ul>
+            <li><strong>دليل:</strong> فحص/مسح خصوصية 0/29 ملفًا نصيًا؛ Lighthouse 80/100/100/63/axe 0/PDF 41/9.29MB؛ 19/19 صورة/0 تجاوز؛ قيد مسار مؤقت (لا كتابة في الأقراص المتاحة/كلمة مرور sudo)/أرشيف/630MB.</li>
+            <li><strong>تحقق:</strong> لا تُصنَّف مشكلة بلا دليل؛ النتائج السابقة غير محققة.</li>
+            <li><strong>جاهزية:</strong> قيد/يحتاج قرار/مصدر.</li>
+            <li><strong>اعتماد/تشغيل:</strong> مالك/مركز التنسيق/صلاحيات/مسار دائم.</li>
+            <li><strong>مؤشر:</strong> إزالة القيود/تدقيق/اختبارات ناجحة.</li>
+          </ul></div>
+          <div class="exec-actions"><button class="ghost-btn" type="button" data-exec-details>الأدلة/التفاصيل</button><button class="ghost-btn" type="button" data-exec-back hidden>رجوع للعرض</button></div>
+        </article>
+
+        <article class="exec-panel" data-exec-panel="needs" hidden>
+          <div class="exec-answer"><h3>ما يحتاج تطويرًا</h3><p>بيانات Meta/لوحة آمنة، فرع/معاينة/CI، مصدر/build، وسائط/مصدر دائم، أرشيف/ربط/إزالة تكرار، إجراءات/استمرارية، اختبارات، ومعاينات/وضع اجتماع.</p></div>
+          <div class="exec-evidence" hidden><h4>الأدلة/التحقق/الجاهزية/الاعتماد/المؤشر</h4><ul>
+            <li><strong>دليل:</strong> مصفوفة 8 حقول/10 صفوف؛ جاهزية مُنفذ/جزئي/مقترح؛ نماذج موجودة.</li>
+            <li><strong>تحقق:</strong> كل صف له دليل/حل/نموذج/قيمة/اعتماد/مؤشر.</li>
+            <li><strong>جاهزية:</strong> مُنفذ (واجهة/فحص)، تحتاج مصدر/قرار (Meta/وسائط/أرشيف)، مقترح (build/إجراءات).</li>
+            <li><strong>اعتماد/تشغيل:</strong> مالك/فريق/صلاحيات/تدريب.</li>
+            <li><strong>مؤشر:</strong> بنية/مصادر/اختبارات/تنفيذ.</li>
+          </ul></div>
+          <div class="exec-actions"><button class="ghost-btn" type="button" data-exec-details>الأدلة/التفاصيل</button><button class="ghost-btn" type="button" data-exec-back hidden>رجوع للعرض</button></div>
+        </article>
+
+        <article class="exec-panel" data-exec-panel="work" hidden>
+          <div class="exec-answer"><h3>الأعمال المنفذة</h3><p>الدفعة 1: 21 قسم، Cairo/هوية، وضعان، عرض/طباعة، 13 غلاف/manifest، رابط المعرض، إصلاح التمرير. الدفعة 2: 9 محاور فيسبوك، مصفوفة 8 حقول، وضع اجتماع/معاينات، فحص خصوصية/اختبارات: Lighthouse 80/100/100/63، axe 0، PDF 41/9.29MB، 19/19 صورة، 0 تجاوز.</p></div>
+          <div class="exec-evidence" hidden><h4>الأدلة/التحقق/الجاهزية/الاعتماد/المؤشر</h4><ul>
+            <li><strong>دليل:</strong> commit batch1 b854432/a168494 + batch2؛ check_site 24؛ 11/11؛ 19/19؛ مسح خصوصية 0/29 ملفًا نصيًا؛ Lighthouse 80/100/100/63؛ axe 0/30 passes؛ PDF 41 صفحة/9.29MB؛ 0 تجاوز/روابط خارجية تقرير.</li>
+            <li><strong>تحقق:</strong> اختبارات فعلية/حدود موثقة.</li>
+            <li><strong>جاهزية:</strong> مُنفذ/قيد.</li>
+            <li><strong>اعتماد/تشغيل:</strong> مالك/مركز التنسيق للدفعة التالية.</li>
+            <li><strong>مؤشر:</strong> نتائج/إصلاحات/قبول.</li>
+          </ul></div>
+          <div class="exec-actions"><button class="ghost-btn" type="button" data-exec-details>الأدلة/التفاصيل</button><button class="ghost-btn" type="button" data-exec-back hidden>رجوع للعرض</button></div>
+        </article>
+
+        <article class="exec-panel" data-exec-panel="capabilities" hidden>
+          <div class="exec-answer"><h3>الإمكانيات/الحلول/القيمة</h3><p>إدارة إعلام/أرشيف، مواقع/أنظمة، تقارير/تحليل، تصميم/هوية، إنتاج/مونتاج، أتمتة/أدوات، خدمات/بوابات، توثيق/جودة. نماذج: HMOS/شكاوى/خريجين/عضوية/35 PDF/60 designs/13 videos.</p></div>
+          <div class="exec-evidence" hidden><h4>الأدلة/التحقق/الجاهزية/الاعتماد/المؤشر</h4><ul>
+            <li><strong>دليل:</strong> نماذج حقيقية/مصفوفة 8 حقول/10 صفوف.</li>
+            <li><strong>تحقق:</strong> جاهزية/قيمة/اعتماد/مؤشر لكل صف.</li>
+            <li><strong>جاهزية:</strong> مُنفذ/جزئي/مقترح حسب الحل.</li>
+            <li><strong>اعتماد/تشغيل:</strong> مالك/فريق/صلاحيات/تدريب.</li>
+            <li><strong>مؤشر:</strong> خدمة/قرار/أمان/استمرارية/تكلفة منخفضة.</li>
+          </ul></div>
+          <div class="exec-actions"><button class="ghost-btn" type="button" data-exec-details>الأدلة/التفاصيل</button><button class="ghost-btn" type="button" data-exec-back hidden>رجوع للعرض</button></div>
+        </article>
+
+        <article class="exec-panel" data-exec-panel="resources" hidden>
+          <div class="exec-answer"><h3>الصلاحيات/الموارد/القرارات</h3><p>أدوار/صلاحيات/أدوات/موافقات/تدريب/مراجعة؛ التكاليف غير محددة. القرارات: بنية/معاينة، بيانات Meta، نشر الوسائط، حقوق/تراخيص، مسار دائم للفيديو/الأرشيف، قبول/نشر.</p></div>
+          <div class="exec-evidence" hidden><h4>الأدلة/التحقق/الجاهزية/الاعتماد/المؤشر</h4><ul>
+            <li><strong>دليل:</strong> تأكيد فقط؛ مسح خصوصية 0 بعد الإصلاح؛ قيود: مسار مؤقت/أرشيف قراءة فقط/بيانات Meta غير محلية.</li>
+            <li><strong>تحقق:</strong> قرار فوري: مسار دائم قابل للكتابة أو تشغيل من الإصدار الخاص بصلاحيات.</li>
+            <li><strong>جاهزية:</strong> القرارات/الاعتماد متبقٍ.</li>
+            <li><strong>اعتماد/تشغيل:</strong> مالك/مركز التنسيق.</li>
+            <li><strong>مؤشر:</strong> قرار/تنفيذ/استمرارية.</li>
+          </ul></div>
+          <div class="exec-actions"><button class="ghost-btn" type="button" data-exec-details>الأدلة/التفاصيل</button><button class="ghost-btn" type="button" data-exec-back hidden>رجوع للعرض</button></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="exec-previews">
+      <h3>معاينات المشاريع/الوثائق</h3>
+      <div class="grid">
+        <article class="exec-preview"><h4>الموقع المعلوماتي للنائب</h4><p>V1 Beta/noindex/11 قسمًا/3 صور/0 فيديو. منفصل عن التقرير.</p><span class="badge blue">مُتحقّق/منفصل</span></article>
+        <article class="exec-preview"><h4>بوابة الشكاوى</h4><p>واجهة/خدمة مواطنين/Pages. لم تُعدّل.</p><span class="badge green">مُتحقّق</span></article>
+        <article class="exec-preview"><h4>بوابة الخريجين</h4><p>واجهة/أرشفة/Pages. لم تُعدّل.</p><span class="badge green">مُتحقّق</span></article>
+        <article class="exec-preview"><h4>استمارة العضوية</h4><p>واجهة/مرجعية/خدمة.</p><span class="badge green">مُتحقّق</span></article>
+        <article class="exec-preview"><h4>HAWAMDIYA MEDIA OS</h4><p>نسخة تجريبية/إدارة إعلام/أرشيف.</p><span class="badge violet">تجريبي</span></article>
+        <article class="exec-preview"><h4>معرض/تقرير</h4><p>24 صفحة/69 صورة/13 غلاف. تطوير/معاينة.</p><span class="badge gold">تطوير</span></article>
+        <article class="exec-preview"><h4>مكتبة الوسائط 13</h4><p>خاص/1,240.31MB/13-13 SHA. لا فيديوهات عامة.</p><span class="badge">خاص/محمي</span></article>
+        <article class="exec-preview"><h4>35 PDF/فوكس/60 تصميم</h4><p>35 (9/9/17)/7/60. محلي/تراخيص.</p><span class="badge blue">مصادر/مسوّدات</span></article>
+      </div>
+      <p class="table-note">بدون روابط مستودعات أكواد/فيديوهات خاصة/مسارات محلية. المعاينات تعريفية، ولا تُعدّ نشرًا أو اعتمادًا.</p>
+    </div>
+  </div>
 </div>
 </body>
 </html>
