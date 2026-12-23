@@ -22,3 +22,37 @@ footer{border-top:1px solid var(--line);margin-top:60px;background:#081222}.foot
 @media(max-width:1000px){.visual-grid,.visual-teasers{grid-template-columns:repeat(2,minmax(0,1fr))}.header nav{gap:10px;font-size:12px}}
 @media(max-width:850px){.header nav{display:none;position:absolute;top:77px;right:0;left:0;background:#142237;flex-direction:column;align-items:stretch;padding:15px 20px;border-bottom:1px solid var(--line);gap:10px}.header nav.open{display:flex}.header nav a{padding:8px}.nav-toggle{display:block}}
 @media(max-width:650px){.visual-grid,.visual-grid.two,.grid-await,.visual-teasers{grid-template-columns:minmax(0,1fr)}.brand>span:last-child{font-size:13px}.hero-cta{flex-wrap:wrap}.mock-content{padding:7px}.mock-body{grid-template-columns:70px minmax(0,1fr)}.paper-head b{font-size:16px}.paper-lines div{grid-template-columns:96px minmax(0,1fr)}}
+
+/* Shared portfolio presentation and report. */
+.hero h1{font-size:clamp(2rem,3.9vw,3.5rem)}
+.hero h1 em{font-size:.84em}
+.presentation-credit{margin:12px 0 0;color:var(--gold);font-weight:700;line-height:1.75}
+.hero .presentation-credit + .hero-sub,.page-head .presentation-credit + .hero-sub{margin-top:9px}
+.portfolio-resources h2{margin-bottom:14px}
+.portfolio-resources{padding-bottom:48px}
+.portfolio-disclosure{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.portfolio-disclosure summary{cursor:pointer;font-weight:700}
+.portfolio-note{color:var(--muted);font-size:.9rem}
+.project-facts .panel:last-child{grid-column:auto}
+.portfolio-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+.portfolio-table{width:100%;border-collapse:collapse;text-align:start;font-size:14px}
+.portfolio-table th,.portfolio-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.portfolio-table thead th{background:var(--panel)}
+.portfolio-table tr:last-child>td,.portfolio-table tbody tr:last-child>th{border-bottom:0}
+.portfolio-table bdi{white-space:nowrap;font-variant-numeric:tabular-nums}
+.report-jump{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:18px}
+.report-jump a{color:var(--gold);font-weight:700}
+.report-metrics,.report-projects{margin-top:14px}
+.portfolio-decisions{padding-inline-start:1.4em}
+.portfolio-decisions li+li{margin-top:8px}
+.report-jump+section,.report-jump~section{scroll-margin-top:95px}
+@media(max-width:480px){
+  .portfolio-table{font-size:12px}
+  .portfolio-table th,.portfolio-table td{padding:8px 5px}
+}
+@media print{
+  .report-jump{display:none}
+  .portfolio-table-wrap{overflow:visible}
+  .portfolio-table thead th{background:#eee;color:#111}
+  .presentation-credit{color:#222}
+}
