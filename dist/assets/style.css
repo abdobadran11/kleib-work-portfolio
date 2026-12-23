@@ -56,3 +56,5 @@ footer{border-top:1px solid var(--line);margin-top:60px;background:#081222}.foot
   .portfolio-table thead th{background:#eee;color:#111}
   .presentation-credit{color:#222}
 }
+
+.fb-lead{font-size:1.2rem;color:var(--text)}.fb-src{margin-top:14px}.fb-two{display:grid;grid-template-columns:1fr 1fr;gap:17px}.fb-weak li:before{content:"!"}.fb-bars{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:15px}.fb-bars div{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}.fb-bars bdi{font-weight:700}.fb-bars i{display:block;height:10px;border-radius:5px;background:#627b9b}.fb-bars .hit i{background:var(--gold)}.fb-table{width:100%;border-collapse:collapse}.fb-table th,.fb-table td{text-align:right;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}.fb-table thead th{color:var(--gold)}.fb-table tbody tr:last-child>*{border-bottom:0}@media(max-width:700px){.fb-two{grid-template-columns:1fr}}
