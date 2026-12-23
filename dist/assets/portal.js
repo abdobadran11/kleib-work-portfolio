@@ -17,11 +17,11 @@
   function setTheme(theme) {
     root.setAttribute('data-theme', theme);
     if (themeToggle) themeToggle.textContent = theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن';
-    try { localStorage.setItem('portal-theme', theme); } catch (e) { /* private mode */ }
+    try { localStorage.setItem('portal-theme-v2', theme); } catch (e) { /* private mode */ }
   }
 
-  var savedTheme = 'dark';
-  try { savedTheme = localStorage.getItem('portal-theme') || 'dark'; } catch (e) { /* ignore */ }
+  var savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('portal-theme-v2') || 'light'; } catch (e) { /* ignore */ }
   setTheme(savedTheme);
 
   if (themeToggle) {
@@ -113,7 +113,7 @@
     },
     2: {
       title: 'س2 · نقاط القوة',
-      body: 'يتوفر موقع معلوماتي تجريبي، و17 مشروعًا ومسار عمل، و60 تصميمًا منها 59 صورة، و35 وثيقة، وأغلفة 13 فيديو خاصًا. تدعم الفهارس وسجل الإجراءات متابعة العمل.',
+      body: 'يتوفر موقع معلوماتي تجريبي، و17 مشروعًا ومسار عمل، و60 تصميمًا منها 59 صورة، و35 وثيقة، و11 فيديو جاهزًا للمشاهدة. تدعم الفهارس وسجل الإجراءات متابعة العمل.',
       links: '<button type="button" class="ghost-btn" data-goto-tab="projects">مشروعات المكتب</button><button type="button" class="ghost-btn" data-goto-tab="packages">الحزم الإعلامية</button>'
     },
     3: {

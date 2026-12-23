@@ -1,15 +1,13 @@
 {
-  "30min": "",
-  "20min": "",
-  "15min": "",
-  "12min": "",
-  "08min": "",
-  "teaser": "",
-  "style-preview": "",
-  "sample-cinematic": "",
-  "sample-editorial": "",
-  "sample-trailer": "",
-  "intro-archive": "",
-  "intro-revised": "",
-  "outro": ""
+  "08min": "assets/films/08min.mp4",
+  "teaser": "assets/films/teaser.mp4",
+  "style-preview": "assets/films/style-preview.mp4",
+  "sample-cinematic": "assets/films/sample-cinematic.mp4",
+  "sample-editorial": "assets/films/sample-editorial.mp4",
+  "sample-trailer": "assets/films/sample-trailer.mp4",
+  "intro-new": "assets/films/intro-new.mp4",
+  "outro-new": "assets/films/outro-new.mp4",
+  "intro-archive": "assets/films/intro-archive.mp4",
+  "intro-revised": "assets/films/intro-revised.mp4",
+  "outro": "assets/films/outro.mp4"
 }

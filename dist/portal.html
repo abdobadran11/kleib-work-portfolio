@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,6 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/report.css">
 <link rel="stylesheet" href="assets/portal.css">
+<link rel="stylesheet" href="assets/films.css">
 <script defer src="assets/portal.js"></script>
 </head>
 <body>
@@ -63,7 +64,7 @@
       <div class="portal-card"><button type="button" class="ghost-btn" data-goto-tab="nabib">الموقع التعريفي للنائب</button><p>وظائف الموقع التعريفي وواجهاته ورابط المعاينة.</p></div>
       <div class="portal-card"><button type="button" class="ghost-btn" data-goto-tab="platform">المنصة الإعلامية</button><p>دور المنصة المقترحة وما يلزم لتحديد الجهة المسؤولة عنها.</p></div>
       <div class="portal-card"><button type="button" class="ghost-btn" data-goto-tab="packages">الحزم الإعلامية</button><p>التصميمات والمستندات والقوالب والأدوات، مع حالة كل حزمة.</p></div>
-      <div class="portal-card"><button type="button" class="ghost-btn" data-goto-tab="films">الأفلام والإنتاج المرئي</button><p>الفيلم الوثائقي ونسخه وعينات المونتاج، مع الأغلفة والمدد.</p></div>
+      <div class="portal-card"><button type="button" class="ghost-btn" data-goto-tab="films">الأفلام والإنتاج المرئي</button><p>الفيلم الوثائقي ونسخه وعينات المونتاج، وتعمل مباشرة من البوابة.</p></div>
       <div class="portal-card"><button type="button" class="ghost-btn" data-goto-tab="events">أرشيف الفعاليات والمنشورات</button><p>جرد المواد، ومعرض يمكن البحث فيه وتصفيته.</p></div>
       <div class="portal-card"><button type="button" class="ghost-btn" data-goto-tab="projects">مشروعات تطوير المكتب</button><p>ستة مشروعات، مع حالة التنفيذ والتبعية ومتطلبات التشغيل.</p></div>
       <div class="portal-card"><button type="button" class="ghost-btn" data-goto-tab="vision">الرؤية المستقبلية</button><p>أربع فرص للتطوير، مع القرارات المطلوبة ومؤشرات المتابعة.</p></div>
@@ -73,7 +74,7 @@
   <section class="portal-section" aria-labelledby="home-exec">
     <h2 id="home-exec">الملخص التنفيذي</h2>
     <div class="portal-grid three">
-      <article class="portal-card"><h3>المتاح للمراجعة</h3><p>الموقع التجريبي، وتقارير فيسبوك، و60 تصميمًا و35 وثيقة وأغلفة 13 فيلمًا.</p></article>
+      <article class="portal-card"><h3>المتاح للمراجعة</h3><p>الموقع التجريبي، وتقارير فيسبوك، و60 تصميمًا و35 وثيقة و11 فيديو جاهزًا للمشاهدة.</p></article>
       <article class="portal-card"><h3>ما يحتاج إلى تحقق</h3><p>فروق في بعض أرقام فيسبوك و220 مجموعة يُحتمل تكرارها في الأرشيف.</p></article>
       <article class="portal-card"><h3>القرار القادم</h3><p>تحديد الجهة المسؤولة عن المنصة، واعتماد صلاحيات المصادر ومسار حفظ الوسائط.</p></article>
     </div>
@@ -431,8 +432,8 @@
   <span id="films" class="portal-anchor" aria-hidden="true"></span>
   <div class="portal-hero">
     <h2>الأفلام والإنتاج المرئي</h2>
-    <p class="portal-hero-lead">أغلفة ومدد 13 عملًا، تشمل الفيلم الوثائقي ونسخه المختصرة وعينات المونتاج.</p>
-    <p class="portal-hero-lead"><strong>التشغيل</strong> · الفيديوهات خاصة وتتطلب مصدرًا دائمًا وصلاحية وصول.</p>
+    <p class="portal-hero-lead">الفيلم الوثائقي وعينات المونتاج والمقدمات. اضغط على الغلاف للتشغيل.</p>
+    <p class="portal-hero-lead">11 فيديو متاحة للمشاهدة. نسخ 12 و15 و20 و30 دقيقة غير معروضة على الموقع حاليًا.</p>
   </div>
 
   <div class="portal-section">
@@ -469,8 +470,8 @@
       <article class="film-card">
         <div class="cover" data-film="08min"><img src="assets/media-covers/08min.jpg" alt="" loading="lazy"></div>
         <div class="film-body">
-          <h3>نسخة 8 دقائق</h3>
-          <time datetime="PT8M0S" aria-label="8 دقيقة">08:00</time>
+          <h3>النسخة المختصرة</h3>
+          <time datetime="PT7M41S" aria-label="7 دقائق و41 ثانية">07:41</time>
         </div>
       </article>
     </div>
@@ -523,6 +524,14 @@
     <h2>المقدمات والخاتمة</h2>
     <div class="film-grid">
       <article class="film-card">
+        <div class="cover" data-film="intro-new"><img src="assets/media-covers/intro-new.jpg" alt="" loading="lazy"></div>
+        <div class="film-body"><h3>المقدمة الجديدة</h3><time datetime="PT9S" aria-label="9 ثوانٍ">00:09</time></div>
+      </article>
+      <article class="film-card">
+        <div class="cover" data-film="outro-new"><img src="assets/media-covers/outro-new.jpg" alt="" loading="lazy"></div>
+        <div class="film-body"><h3>الخاتمة الجديدة</h3><time datetime="PT9S" aria-label="9 ثوانٍ">00:09</time></div>
+      </article>
+      <article class="film-card">
         <div class="cover" data-film="intro-archive"><img src="assets/media-covers/intro-archive.jpg" alt="" loading="lazy"></div>
         <div class="film-body">
           <h3>المقدمة — نسخة الأرشيف</h3>
@@ -548,20 +557,7 @@
     </div>
   </details>
 
-  <details class="portal-disclosure">
-    <summary>متطلبات التشغيل في الاجتماع</summary>
-    <div class="portal-detail-body">
-  <div class="portal-section">
-    <h2>تجهيز العرض للاجتماع</h2>
-    <div class="portal-grid three">
-      <div class="portal-card"><h3>قبل الاجتماع</h3><p>اعتمد مصدرًا دائمًا، وتأكد من حقوق العرض وصلاحيات الوصول وسعة التخزين. تتوفر حاليًا أربع نسخ مؤقتة.</p></div>
-      <div class="portal-card"><h3>أثناء الاجتماع</h3><p>استخدم مشغلًا محليًا للعرض المصرح به. اختبر الصوت والصورة مسبقًا، وحدد مسؤولًا عن العرض وخطة بديلة.</p></div>
-      <div class="portal-card"><h3>بعد الاجتماع</h3><p>وثّق نتيجة الاختبار والعرض، وراجع التعامل مع النسخ المؤقتة وفق الصلاحيات المعتمدة.</p></div>
-    </div>
-    <div class="portal-callout blue"><strong>حدود المعاينة:</strong> تعرض البوابة الأغلفة والمدد فقط. تظل ملفات الفيديو الأصلية وروابطها وبياناتها الفنية في البيئة المحمية.</div>
-  </div>
-    </div>
-  </details>
+  
 </section>
 
 <section class="portal-panel" id="panel-events" role="tabpanel" aria-labelledby="tab-events" hidden>
@@ -835,7 +831,7 @@
       <div class="meeting-preview"><a href="projects/poms.html"><img src="assets/interfaces/poms-dashboard.webp" alt="POMS" loading="lazy"></a><div><strong>إدارة المكتب</strong><span>نظام POMS والمتابعة</span></div></div>
       <div class="meeting-preview"><a href="projects/complaints.html"><img src="assets/gallery/05.jpg" alt="الشكاوى/الخدمة" loading="lazy"></a><div><strong>خدمات المواطنين</strong><span>الشكاوى وتسجيل الخريجين</span></div></div>
       <div class="meeting-preview"><a href="projects/studio.html"><img src="assets/interfaces/hmos-home.jpg" alt="الحزم/الاستوديو" loading="lazy"></a><div><strong>الحزم والاستوديو</strong><span>التصميمات والوثائق والأدوات</span></div></div>
-      <div class="meeting-preview"><a href="portal.html#films" data-goto-tab="films"><img src="assets/media-covers/20min.jpg" alt="الأفلام" loading="lazy"></a><div><strong>الأفلام والإنتاج</strong><span>أغلفة ومدد 13 فيديو</span></div></div>
+      <div class="meeting-preview"><a href="portal.html#films" data-goto-tab="films"><img src="assets/media-covers/20min.jpg" alt="الأفلام" loading="lazy"></a><div><strong>الأفلام والإنتاج</strong><span>11 فيديو للمشاهدة</span></div></div>
       <div class="meeting-preview"><a href="gallery.html"><img src="assets/gallery/01.jpg" alt="الأرشيف/المعرض" loading="lazy"></a><div><strong>معرض الأرشيف</strong><span>تصميمات المناسبات لعام 2027</span></div></div>
       <div class="meeting-preview"><a href="report.html"><img src="assets/post-preview.png" alt="التقرير/البيانات" loading="lazy"></a><div><strong>التقرير والبيانات</strong><span>مقارنات ومصادر وسجل إجراءات</span></div></div>
       <div class="meeting-preview"><a href="portal.html#vision" data-goto-tab="vision"><img src="assets/portal-concept.webp" alt="الرؤية" loading="lazy"></a><div><strong>الرؤية المستقبلية</strong><span>مجالات التطوير والقرارات</span></div></div>
@@ -853,5 +849,5 @@
 </dialog>
 <dialog id="film-dialog" aria-labelledby="film-title"><div class="film-bar"><h2 id="film-title"></h2><button type="button" id="film-close">إغلاق</button></div><div class="film-frame"></div></dialog>
 <script defer src="assets/films.js"></script>
-</body>
+<nav aria-label="تنقل سريع" class="tabbar"><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>الرئيسية</a><a href="audit.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>فيسبوك</a><a href="films.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>الأفلام</a><a href="index.html#projects"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>المشروعات</a><a aria-current="page" href="portal.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>البوابة</a></nav></body>
 </html>

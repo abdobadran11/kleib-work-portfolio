@@ -1,36 +1,32 @@
-// ضع رابط كل فيديو في films.json: رابط YouTube غير مدرج أو رابط Google Drive
+// أي مفتاح في films.json يظهر له زر تشغيل على الغلاف الذي يحمل data-film بنفس الاسم
 (() => {
   const dialog = document.querySelector('#film-dialog');
+  if (!dialog) return;
   const frame = dialog.querySelector('.film-frame');
-  function embed(link) {
-    let u; try { u = new URL(link); } catch { return null; }
-    if (u.protocol !== 'https:') return null;
-    const host = u.hostname.replace(/^(www|m)\./, '');
-    if (host === 'drive.google.com') {
-      const id = (u.pathname.match(/\/d\/([\w-]+)/) || [])[1] || u.searchParams.get('id');
-      return id && /^[\w-]+$/.test(id) ? `https://drive.google.com/file/d/${id}/preview` : null;
-    }
-    let id = null;
-    if (host === 'youtu.be') id = u.pathname.slice(1);
-    if (host === 'youtube.com') id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed)\/([\w-]+)/) || [])[1];
-    return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1` : null;
-  }
   function open(title, src) {
     document.querySelector('#film-title').textContent = title;
-    const f = document.createElement('iframe');
-    f.src = src; f.title = title; f.allow = 'autoplay; fullscreen; encrypted-media'; f.allowFullscreen = true;
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.replaceChildren(f); dialog.showModal();
+    const v = document.createElement('video');
+    v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata';
+    v.setAttribute('controlslist', 'nodownload');
+    v.addEventListener('contextmenu', e => e.preventDefault());
+    v.addEventListener('error', () => {
+      const p = document.createElement('p'); p.className = 'film-error';
+      p.textContent = 'تعذر تشغيل الفيديو. تأكد من الاتصال بالإنترنت، ثم أغلق النافذة وافتحه مرة أخرى.';
+      frame.replaceChildren(p);
+    });
+    v.src = src; frame.replaceChildren(v); dialog.showModal();
   }
-  dialog.addEventListener('close', () => frame.replaceChildren());
+  dialog.addEventListener('close', () => { frame.querySelector('video')?.pause(); frame.replaceChildren(); });
   document.querySelector('#film-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   fetch('assets/films.json').then(r => r.json()).then(films => {
+    document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => open(b.dataset.title, films[b.dataset.play])));
     document.querySelectorAll('[data-film]').forEach(cover => {
-      const src = embed(films[cover.dataset.film] || ''); if (!src) return;
-      const title = cover.closest('.film-card').querySelector('h3').textContent;
+      const src = films[cover.dataset.film]; if (!src) { cover.classList.add('film-off'); return; }
+      const title = cover.dataset.title || cover.closest('article').querySelector('h2,h3').textContent;
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'film-play'; b.setAttribute('aria-label', 'تشغيل ' + title); b.textContent = '▶';
+      b.type = 'button'; b.className = 'film-play'; b.setAttribute('aria-label', 'تشغيل ' + title);
+      b.innerHTML = '<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fff"/><path d="M21 16v20l16-10z" fill="#10233f"/></svg>';
       b.addEventListener('click', () => open(title, src)); cover.append(b);
     });
   }).catch(() => {});
