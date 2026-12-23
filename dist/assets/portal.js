@@ -4,8 +4,10 @@
 
   var root = document.documentElement;
   var themeToggle = document.getElementById('theme-toggle');
+  var meeting = document.getElementById('meeting');
   var panels = Array.prototype.slice.call(document.querySelectorAll('.portal-panel'));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+  var tabBar = document.querySelector('.portal-tabbar');
   var panelByName = {};
   panels.forEach(function (p) {
     panelByName[p.id.replace(/^panel-/, '')] = p;
@@ -35,6 +37,15 @@
       var on = tab.getAttribute('data-tab') === name;
       tab.setAttribute('aria-selected', on ? 'true' : 'false');
       tab.tabIndex = on ? 0 : -1;
+      if (on && tabBar) {
+        var barBounds = tabBar.getBoundingClientRect();
+        var tabBounds = tab.getBoundingClientRect();
+        if (tabBounds.left < barBounds.left) {
+          tabBar.scrollBy({ left: tabBounds.left - barBounds.left, behavior: 'instant' });
+        } else if (tabBounds.right > barBounds.right) {
+          tabBar.scrollBy({ left: tabBounds.right - barBounds.right, behavior: 'instant' });
+        }
+      }
     });
     panels.forEach(function (panel) {
       var on = panel.id === 'panel-' + name;
@@ -44,12 +55,16 @@
       else panel.setAttribute('aria-hidden', 'true');
     });
     if (options.updateHash !== false) {
-      try { history.replaceState(null, '', '#' + name); } catch (e) { /* ignore */ }
+      var hash = '#' + name;
+      try {
+        if (!options.pushHash) history.replaceState(null, '', hash);
+        else if (window.location.hash !== hash) history.pushState(null, '', hash);
+      } catch (e) { /* ignore */ }
     }
     if (options.focus !== false) {
       var panel = panelByName[name];
       if (panel) panel.focus({ preventScroll: true });
-      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'instant', block: 'start' });
     }
   }
 
@@ -74,57 +89,61 @@
   });
 
   document.addEventListener('click', function (event) {
-    var button = event.target && event.target.closest ? event.target.closest('[data-goto-tab]') : null;
-    if (button) activate(button.getAttribute('data-goto-tab'));
+    var control = event.target && event.target.closest ? event.target.closest('[data-goto-tab]') : null;
+    if (!control || event.defaultPrevented) return;
+    var isLink = control.tagName === 'A';
+    if (isLink && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+    if (isLink) event.preventDefault();
+    if (meeting && meeting.open && meeting.contains(control)) meeting.close();
+    activate(control.getAttribute('data-goto-tab'), { pushHash: isLink });
   });
 
   activateFromHash();
   window.addEventListener('hashchange', activateFromHash);
 
   /* Meeting mode: native dialog, 8 questions, evidence/return, focus. */
-  var meeting = document.getElementById('meeting');
   var meetingDetail = document.getElementById('meeting-detail');
   var meetingQuestions = meeting ? Array.prototype.slice.call(meeting.querySelectorAll('[data-meeting]')) : [];
 
   var MEETING = {
     1: {
       title: 'س1 · الوضع عند الاستلام',
-      body: 'ملف أعمال/معاينة/دفعتان سابقتان/دفعة ثالثة قيد التنفيذ/9 تبابات/تحليل/حصر/معاينات/اختبار/تقرير/التزام/لا نشر إنتاجي/لا دمج. المتبقي: مراجعة/قرارات/صلاحيات/مسار/تحقق/تنفيذ/مراجعة.',
-      links: '<a class="ghost-btn" href="report.html">التقرير التفصيلي</a><button type="button" class="ghost-btn" data-meeting-close>إغلاق/عودة</button>'
+      body: 'بدأ العمل من ملف أعمال ومعاينات أُعدت في دفعتين سابقتين. أضافت الدفعة الحالية البوابة وتحليل الإحصائيات والجرد. تبقى المراجعة والصلاحيات ومسار الوسائط بانتظار قرار.',
+      links: '<a class="ghost-btn" href="report.html">التقرير التفصيلي</a><button type="button" class="ghost-btn" data-meeting-close>العودة للبوابة</button>'
     },
     2: {
       title: 'س2 · نقاط القوة',
-      body: '24 صفحة/موقع معلوماتي V1 Beta؛ 17 مشروعًا/مسار عمل؛ 60 تصميمًا/59 صورة/35 وثيقة/13 فيديو خاص؛ أرشيف محلي/فهارس/319/78/80/9؛ سجل تنفيذ 9؛ تقرير/معاينة/تحقق/هوية Cairo/كحلي/ذهبي/فاتح/داكن؛ صفحات/روابط/معاينات.',
+      body: 'يتوفر موقع معلوماتي تجريبي، و17 مشروعًا ومسار عمل، و60 تصميمًا منها 59 صورة، و35 وثيقة، وأغلفة 13 فيديو خاصًا. تدعم الفهارس وسجل الإجراءات متابعة العمل.',
       links: '<button type="button" class="ghost-btn" data-goto-tab="projects">مشروعات المكتب</button><button type="button" class="ghost-btn" data-goto-tab="packages">الحزم الإعلامية</button>'
     },
     3: {
-      title: 'س3 · نقاط الضعف/المخاطر/التحقق',
-      body: 'بيانات Meta/الملفات الخام/اللقطات/بيانات المواطنين/معلومات الحسابات/روابط المستودعات الخاصة لا تُنشر؛ لا معاينة/داخل نشر؛ 220 مكررة/حقوق/EXIF/مسار دائم/صلاحيات/منصة/تبعية؛ فروق 294/297/112.6k/80/84/31-28/355-352؛ لا نشر إنتاجي/لا دمج قبل الاعتماد.',
-      links: '<button type="button" class="ghost-btn" data-goto-tab="events">أرشيف الفعاليات</button><button type="button" class="ghost-btn" data-goto-tab="vision">الرؤية/القرارات</button>'
+      title: 'س3 · المخاطر وما يحتاج إلى تحقق',
+      body: 'تحتاج فروق المصادر و220 مجموعة يُحتمل تكرارها إلى مراجعة، كما يلزم تحديد مسار الحفظ والحقوق وتبعية المنصة وصلاحيات الوصول.',
+      links: '<button type="button" class="ghost-btn" data-goto-tab="events">أرشيف الفعاليات</button><button type="button" class="ghost-btn" data-goto-tab="vision">الرؤية والقرارات</button>'
     },
     4: {
       title: 'س4 · ما يحتاج تطويرًا',
-      body: '9 تبابات/لوحة بيانات/رسوم/معرض/سجل/مشروعات/رؤية/وضع اجتماع/طباعة؛ إعادة هيكلة دون حذف العمل السابق؛ صور/تقرير/مخرجات على مسار معاينة منفصل؛ اختبارات/تحقق/مراجعة/صور/التزام.',
+      body: 'استكمل مراجعة مؤشرات فيسبوك ودليل الخدمات. اختبر الإتاحة والروابط، وراجع الأرشيف والمعرض والمشروعات قبل الاعتماد.',
       links: '<button type="button" class="ghost-btn" data-goto-tab="facebook">تقييم فيسبوك</button><button type="button" class="ghost-btn" data-goto-tab="packages">الحزم</button>'
     },
     5: {
       title: 'س5 · الأعمال التي نفذها عبد الرحمن بدران',
-      body: 'تقارير/صفحات/معرض/مشروعات/وسائط/أرشيف/دفعتان/دفعة ثالثة/منفذ/معاينة/تحليل/حصر/سجل/9 إجراءات/13 فيديو/60 تصميمًا/35 وثيقة. التفاصيل/الأدلة/الالتزام في نسخة محمية.',
+      body: 'تشمل الأعمال التقارير والصفحات ومعرض التصميمات ومعاينات المشروعات والوسائط، إلى جانب فهرس الأرشيف وسجل الإجراءات.',
       links: '<a class="ghost-btn" href="report.html">التقرير</a><a class="ghost-btn" href="gallery.html">المعرض</a>'
     },
     6: {
-      title: 'س6 · الإمكانيات/الحلول/القيمة',
-      body: 'حزم/أدوات/منصات/مشروعات/خدمات/استمرارية/فصل/صلاحيات/مسار/حقوق/اختبار/قرار/مؤشرات/استخدام. القيمة/الفصل/قرار/مؤشر/استخدام/استمرارية.',
+      title: 'س6 · الحلول المقترحة',
+      body: 'تشمل الفرص تحسين متابعة المكتب، وتطوير الحزم والقوالب والبوابات، واختبار أدوات حفظ الأرشيف وتنظيم العمل الإعلامي.',
       links: '<button type="button" class="ghost-btn" data-goto-tab="packages">الحزم</button><button type="button" class="ghost-btn" data-goto-tab="projects">المشروعات</button>'
     },
     7: {
-      title: 'س7 · القيمة الإدارية/الإعلامية لكل حل',
-      body: 'قيمة/فصل/قرار/مؤشر/استخدام/استمرارية/تنظيم/شفافية/استرجاع/أمان/إتاحة/استمرارية. لكل حل/مشروع/حزمة/فيسبوك/أرشيف/وسائط/مشروعات/رؤية.',
+      title: 'س7 · القيمة الإدارية والإعلامية',
+      body: 'تساعد الحلول على توزيع المسؤوليات وتسريع الوصول إلى الوثائق وتحسين متابعة الاستفسارات. يُربط كل حل بمؤشر يمكن مراجعته.',
       links: '<button type="button" class="ghost-btn" data-goto-tab="facebook">فيسبوك</button><button type="button" class="ghost-btn" data-goto-tab="vision">الرؤية</button>'
     },
     8: {
-      title: 'س8 · الصلاحيات/الموارد/القرارات',
-      body: 'صلاحيات/مسار/حقوق/اختبار/قرار/موارد/شراكة/مسؤول/دوران/سجل/مراجعة/استمرارية/تدريب/تحديث. القرارات/الصلاحيات/المخاطر/البدائل/المؤشرات/الخطوات بدون مدد/تكاليف/التزامات.',
+      title: 'س8 · الصلاحيات والموارد والقرارات',
+      body: 'حدد المسؤوليات وصلاحيات الوصول والموارد، واعتمد مسار الحفظ وحقوق المواد. راجع نتائج الاختبار قبل اعتماد التنفيذ.',
       links: '<button type="button" class="ghost-btn" data-goto-tab="vision">الرؤية</button><a class="ghost-btn" href="report.html">التقرير</a>'
     }
   };
@@ -223,30 +242,6 @@
       button.addEventListener('click', closeLightbox);
     });
   }
-
-  /* Chart tooltips. */
-  Array.prototype.forEach.call(document.querySelectorAll('.chart-wrap'), function (wrap) {
-    var tip = document.createElement('div');
-    tip.className = 'chart-tooltip';
-    wrap.appendChild(tip);
-    Array.prototype.forEach.call(wrap.querySelectorAll('[data-tip]'), function (shape) {
-      function show() {
-        tip.textContent = shape.getAttribute('data-tip') || '';
-        tip.style.display = 'block';
-        var sr = shape.getBoundingClientRect();
-        var wr = wrap.getBoundingClientRect();
-        var left = sr.left - wr.left + 10;
-        var top = sr.top - wr.top - 46;
-        if (left > wr.width - 210) left = wr.width - 210;
-        if (top < 4) top = 4;
-        tip.style.left = Math.max(4, left) + 'px';
-        tip.style.top = Math.max(4, top) + 'px';
-      }
-      function hide() { tip.style.display = 'none'; }
-      shape.addEventListener('mouseenter', show);
-      shape.addEventListener('mouseleave', hide);
-    });
-  });
 
   /* Print: current active panel only; white/concise via CSS. */
   function markActivePanel() {
